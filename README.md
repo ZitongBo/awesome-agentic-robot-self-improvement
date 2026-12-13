@@ -1,25 +1,25 @@
 <div align="center">
 
-# Awesome Embodied Self-Improvement [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
+# Awesome Robot-Use Agents & RSI [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
 
-**A curated list of embodied self-improvement for practitioners.**
+**A curated list of robot-use agents (RUA) and embodied self-improvement / RSI, for practitioners.**
 
 **English** · [中文](./README.zh-CN.md)
 
-> Beyond recursive self-improvement (RSI): the broader notion of **self-evolution** is included too.
-> Scope is strictly **embodied intelligence / robotics / physical AI**; every entry must exhibit **post-deployment self-improvement**.
+> Two tracks in one list: **RUA** — a frontier MLLM/VLM agent drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness; **RSI / self-evolution** — the system changes itself (policy / memory / skills / harness / diagnostic mechanism) from its own interaction experience.
+> RUA works with **no retained improvement loop** are archived as non-graded references under [RUA notes](./notes/README.md). RUA works that also retain and evolve tools/skills are graded **L1–L4** by the criterion below; plain offline training and end-to-end VLA/WAM work without self-improvement are out of the RSI track.
 
-![Scope](https://img.shields.io/badge/scope-embodied%20%2F%20robot%20%2F%20physical--AI-blue?style=flat-square)
+![Scope](https://img.shields.io/badge/scope-RUA%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
 ![Grading](https://img.shields.io/badge/grading-L1%E2%80%93L4%20by%20executable--action%20delta-f97316?style=flat-square)
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**62** embodied self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 at the lower bound)  ·  **5** benchmarks  ·  **10** surveys  ·  2 software-domain references
+**62** embodied self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 at the lower bound)  ·  **22** core RUA works ｜ **6** neighboring-route boundary references  ·  **5** benchmarks  ·  **10** surveys  ·  2 software-domain references
 
-[Grading criterion](#grading-criterion-one-line-decision) · [Index by improvement target](#index-by-improvement-target-orthogonal-view) · [L1](#l1--in-episode-feedback-recovery-improvement-reset-to-zero) · [L2](#l2--retained-experience-persistent-but-the-executable-action-set-is-unchanged) · [L3](#l3--agent-driven-capability-expansion-a-new-previously-infeasible-executable-action) · [L4](#l4--rsi-improving-the-improvement-mechanism-itself) · [Benchmarks](#-benchmarks--datasets) · [Surveys](#-surveys) · [Body & morphology](#-body--morphology-self-evolution-related-not-graded) · [Grading methodology](./GRADING.md) · [Crosswalk vs L0–L5](./CROSSWALK.md)
+[Grading criterion](#grading-criterion-one-line-decision) · [Index by improvement target](#index-by-improvement-target-orthogonal-view) · [L1](#l1--in-episode-feedback-recovery-improvement-reset-to-zero) · [L2](#l2--retained-experience-persistent-but-the-executable-action-set-is-unchanged) · [L3](#l3--agent-driven-capability-expansion-a-new-previously-infeasible-executable-action) · [L4](#l4--rsi-improving-the-improvement-mechanism-itself) · [RUA notes](#-robot-use-agents-rua-non-graded-reference) · [Benchmarks](#-benchmarks--datasets) · [Surveys](#-surveys) · [Body & morphology](#-body--morphology-self-evolution-related-not-graded) · [Grading methodology](./GRADING.md) · [Crosswalk vs L0–L5](./CROSSWALK.md)
 - **[SURVEY.md](./SURVEY.md)** — a full mechanism-graded survey article (12 sections): history, the L1–L4 criterion, system anatomy (software mechanism ⊕ embodied substrates), verification, enabling-technology gaps, and the physical-L4/L5 conclusion, with both figures. A Chinese version is at [`SURVEY.zh-CN.md`](./SURVEY.zh-CN.md).
 - **[OPEN_SOURCE.md](./OPEN_SOURCE.md)** — per-work open-source status (FULL / PARTIAL / NONE), authors-only releases, with evidence.
-- **[BENCHMARKS.md](./BENCHMARKS.md)** — reported benchmark results grouped by benchmark (LIBERO / RoboCasa / single-benchmark), with a loud non-comparability warning; a reading aid, not a leaderboard. · [Real-robot know-how](./REAL_ROBOT_KNOWHOW.md) · [Per-paper table](./PAPERS.md) · [Contributing](./CONTRIBUTING.md)
+- **[BENCHMARKS.md](./BENCHMARKS.md)** — reported benchmark results grouped by benchmark (LIBERO / RoboCasa / single-benchmark), with a loud non-comparability warning; a reading aid, not a leaderboard. · [Real-robot know-how](./REAL_ROBOT_KNOWHOW.md) · [Per-paper table](./PAPERS.md) · [RUA notes](./notes/README.md) · [Contributing](./CONTRIBUTING.md)
 
 </div>
 
@@ -239,6 +239,22 @@ These evaluate the *capability of improving*, not just task success — directly
 - **From Sliding Windows to Self-evolving Lifelong Memory: VLA Memory Paradigms for Long-Horizon Robotics** · [arXiv:2610.23319](https://arxiv.org/abs/2610.23319) · `arXiv 2026` — a VLA-specific taxonomy of memory by scope and persistence (five paradigms + one frontier), the memory-centric view of embodied self-evolution and why limited temporal context blocks experience reuse.
 - **Safety in Self-Evolving Agents: A Survey** · [arXiv:2610.00093](https://arxiv.org/abs/2610.00093) · `arXiv 2026` — safety-focused: once experience becomes *reusable state* (weights, memory, tools, skills, workflows), past events become future causes, so content harmless in one context can later act with greater persistence, authority, or scope. The governance companion to the capability-focused entries here.
 
+## 🤖 Robot-Use Agents (RUA), non-graded reference
+
+A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. Per-work notes (backbone, interface, benchmark result, relation to self-improvement) are in [`notes/README.md`](./notes/README.md).
+
+| Group | Focus | Works |
+|---|---|---|
+| **A. Closed-frontier-model + fixed harness** | Off-the-shelf VLM, perception/atomic-action tools, conditional chains, second-instance narrator | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
+| **B. Open-weight / retrainable RUA** | Open-weight models, unified harnesses, sim-trained code-action agents | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
+| **C. Harness / tool auto-construction** | Programming agents that build and persist tools/skills; harnesses distilled into reusable programs | Harness² · URAI · Kinex · MAESTRO |
+| **D. Large-scale diagnosis & benchmarks** | Controlled ablations, harness taxonomies, tactile state interpreters, trajectory diagnosis | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
+| **E. Neighboring routes (boundary)** | Latent action routing, subtask-conditioned WAM + gate, trajectory priors steering frozen VLA, intent harness, cross-embodiment VLA, WAM base model | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
+
+**Benchmarks used across RUA works:** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · EBench · UniVTAC/OpenViTac · R2R-CE. Success rates use different protocols, tool sets, memory budgets, and checkers — **not a leaderboard**.
+
+**Boundary rule:** this track records *how the agent is built and how it performs*. An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table above, where its grade is assigned by the "new executable unit" criterion.
+
 ## 🤖 Body & morphology self-evolution (related, not graded)
 
 A natural question is whether a robot can evolve its own **physical body**, not just its software. Work on robot **morphology** exists, but it sits outside this list's grading axis, so it is collected here without an L-level. The reason is methodological: these systems **search or co-design a body in simulation and finalize it there**; the new morphology is validated by a **simulated task score**, and any real-robot step is an offline demonstration that does **not feed back into the body search**. By this list's criterion — self-improvement that is autonomous, continual, and grounded in the system's own (physical) experience — a body produced by an offline design search is not a *self-evolved* executable unit. It is also exactly what the *Who Improves the Robot?* survey calls not **physically grounded**: only a change driven by what happened as the robot acted (real world or physics simulator, fed back into the next round) counts. No surveyed system closes that loop for the body yet.
@@ -270,6 +286,7 @@ The most realistic path toward *physically grounded* self-evolution is **Real2Si
 - [`CLASSIFICATION.md`](./CLASSIFICATION.md) — the L1–L4 grade of every work **derived from a close reading of each paper**, with boundary / weight-leaning cases reasoned explicitly.
 - [`GRADING.md`](./GRADING.md) — the grading methodology: full definition of the L1–L4 criterion, the decision procedure, and full-text mechanism cards for in-depth works.
 - [`PAPERS.md`](./PAPERS.md) — the per-paper table: input / what evolves / new executable unit / validation strictness / weights touched / grade + reason / verification level.
+- [`notes/`](./notes/README.md) — one-file-per-work RUA reading notes (backbone, interface, results, relation to self-improvement).
 - [`references.bib`](./references.bib) — BibTeX for all entries.
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — inclusion criteria and entry format.
 

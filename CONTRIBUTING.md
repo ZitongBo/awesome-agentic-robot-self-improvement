@@ -1,11 +1,14 @@
 # Contributing
 
-Contributions of embodied self-improvement works are welcome. To keep the list trustworthy and consistent, each new entry must meet the following.
+Contributions of **robot-use agents (RUA)** and **embodied self-improvement / RSI** works are welcome. To keep the list trustworthy and consistent, each new entry must meet the following.
 
 ## Scope
 
 - **Embodied intelligence / robotics / physical AI only:** real-robot or physical/embodied-simulation experiments. Pure software LLM agents are out of scope (a few may appear only as "software-domain references").
-- **Must exhibit post-deployment self-improvement:** the system changes itself (policy / memory / skills / harness / diagnostic mechanism) from its own interaction experience. Plain offline training, or VLA/world-model work without self-improvement, is out of scope.
+- **Two tracks:**
+  - **RUA reference track** — a frontier MLLM/VLM agent drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. Filed under `notes/`; no L-grade required.
+  - **RSI / self-improvement track** — the system changes itself (policy / memory / skills / harness / diagnostic mechanism) from its own interaction experience. These are graded L1–L4 below. Plain offline training, or VLA/world-model work without self-improvement, is out of scope.
+- **Cross-listing:** an RUA work that also retains and evolves tools/skills/playbooks appears in both tracks; its L1–L4 grade is assigned by the RSI criterion. A plain RUA harness with no retained improvement loop stays in the RUA reference track only.
 
 ## Grading criterion (single decision)
 

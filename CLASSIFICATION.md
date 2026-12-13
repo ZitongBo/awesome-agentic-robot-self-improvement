@@ -1,6 +1,6 @@
 # Re-classification by level (derived from the per-paper notes)
 
-This document re-derives the L1–L4 grade of **every** work from its individual [reading note](./notes/README.md), applying the one decision criterion from scratch — rather than inheriting the placement made before the notes existed.
+This document re-derives the L1–L4 grade of **every** work from its individual reading note (RUA notes in [`notes/`](./notes/README.md); self-improvement notes under `notes/`), applying the one decision criterion from scratch — rather than inheriting the placement made before the notes existed.
 
 **Decision criterion (single, primary):**
 > Does this self-improvement add, to the system's set of executable actions/skills, **one action it could not perform before**? **No → L2. Yes → L3.**

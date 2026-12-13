@@ -4,7 +4,7 @@ Grading criterion (see [`GRADING.md`](./GRADING.md)): the single primary axis fo
 
 Verification: "✅ full text" = arXiv full text read; "✅ verified" = verified on arXiv/conference from abstract + listing.
 
-Per-paper reading notes (one file per work) are in [`notes/`](./notes/README.md).
+Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-improvement notes are to be populated under `notes/` per work.
 
 ---
 
