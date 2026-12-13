@@ -251,7 +251,7 @@ A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-a
 | **D. Large-scale diagnosis & benchmarks** | Controlled ablations, harness taxonomies, tactile state interpreters, trajectory diagnosis | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
 | **E. Neighboring routes (boundary)** | Latent action routing, subtask-conditioned WAM + gate, trajectory priors steering frozen VLA, intent harness, cross-embodiment VLA, WAM base model | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
 
-**Benchmarks used across RUA works:** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · EBench · UniVTAC/OpenViTac · R2R-CE. Success rates use different protocols, tool sets, memory budgets, and checkers — **not a leaderboard**.
+**Benchmarks used across RUA works:** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench. Per-work benchmark, environment, metric, and headline result are tabulated in [`BENCHMARKS.md`](./BENCHMARKS.md). Success rates use different protocols, tool sets, memory budgets, and checkers — **not a leaderboard**.
 
 **Boundary rule:** this track records *how the agent is built and how it performs*. An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table above, where its grade is assigned by the "new executable unit" criterion.
 
