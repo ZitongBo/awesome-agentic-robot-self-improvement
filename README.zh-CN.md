@@ -1,6 +1,6 @@
 <div align="center">
 
-# Awesome Robot-Use Agents & RSI [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
+# Awesome Agentic Robot Self-Improvement [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
 
 **面向从业者的机器人使用智能体（RUA）与具身自我改进 / RSI 精选清单。**
 
@@ -9,7 +9,7 @@
 > 仓内两条主线：**RUA** —— 前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人；**RSI / 自进化** —— 系统从自身交互经验出发改变自身（策略 / 记忆 / 技能 / harness / 诊断机制）。
 > 无留存改进闭环的纯 RUA harness 归入 [RUA 笔记](./notes/README.md) 参考区、不评 L 级；同时留存并演化工具/技能的 RUA 工作按下列准则评 **L1–L4**。纯离线训练、无自我改进的端到端 VLA/WAM 不在 RSI 主线范围内。
 
-![Scope](https://img.shields.io/badge/scope-RUA%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
+![Scope](https://img.shields.io/badge/scope-agentic--robot%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
 ![Grading](https://img.shields.io/badge/grading-L1%E2%80%93L4%20by%20executable--action%20delta-f97316?style=flat-square)
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)

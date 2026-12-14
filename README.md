@@ -1,6 +1,6 @@
 <div align="center">
 
-# Awesome Robot-Use Agents & RSI [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
+# Awesome Agentic Robot Self-Improvement [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
 
 **A curated list of robot-use agents (RUA) and embodied self-improvement / RSI, for practitioners.**
 
@@ -9,7 +9,7 @@
 > Two tracks in one list: **RUA** — a frontier MLLM/VLM agent drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness; **RSI / self-evolution** — the system changes itself (policy / memory / skills / harness / diagnostic mechanism) from its own interaction experience.
 > RUA works with **no retained improvement loop** are archived as non-graded references under [RUA notes](./notes/README.md). RUA works that also retain and evolve tools/skills are graded **L1–L4** by the criterion below; plain offline training and end-to-end VLA/WAM work without self-improvement are out of the RSI track.
 
-![Scope](https://img.shields.io/badge/scope-RUA%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
+![Scope](https://img.shields.io/badge/scope-agentic--robot%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
 ![Grading](https://img.shields.io/badge/grading-L1%E2%80%93L4%20by%20executable--action%20delta-f97316?style=flat-square)
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
