@@ -1,22 +1,23 @@
 <div align="center">
 
-# Awesome Agentic Robot Self-Improvement [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
+# Awesome Robot-Use Agents (RUA) & Agentic Self-Improvement [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
 
-**面向从业者的机器人使用智能体（RUA）与具身自我改进 / RSI 精选清单。**
+**人工审核的双轨清单：一轨收录驱动物理机器人的 robot-use agent，另一轨按能力分级收录具身自我改进系统。**
 
 [English](./README.md) · **中文**
 
-> 仓内两条主线：**RUA** —— 前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人；**RSI / 自进化** —— 系统从自身交互经验出发改变自身（策略 / 记忆 / 技能 / harness / 诊断机制）。
-> 无留存改进闭环的纯 RUA harness 归入 [RUA 笔记](./notes/README.md) 参考区、不评 L 级；同时留存并演化工具/技能的 RUA 工作按下列准则评 **L1–L4**。纯离线训练、无自我改进的端到端 VLA/WAM 不在 RSI 主线范围内。
+> **轨道 1 — Robot-Use Agents (RUA)：** 前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人；作为能力参考归档，多数为固定 harness / 冻结权重、无留存改进闭环，不评 L 级。
+> **轨道 2 — RSI / 自我改进：** 系统从自身交互经验出发改变自身（策略 / 记忆 / 技能 / harness / 诊断机制），按下列准则归入 **L1–L4**。
+> **交叉收录：** 同时留存并演化工具/技能/playbook 的 RUA 工作进入两轨；其 L1–L4 等级按 RSI 判据评定。纯离线训练、无自我改进的端到端 VLA/WAM 不在 RSI 轨范围内。
 
-![Scope](https://img.shields.io/badge/scope-agentic--robot%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
+![Scope](https://img.shields.io/badge/scope-robot--use--agent%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
 ![Grading](https://img.shields.io/badge/grading-L1%E2%80%93L4%20by%20executable--action%20delta-f97316?style=flat-square)
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**51** 项具身自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 14 ｜ L3 · 27 ｜ L4 · 1 触及下沿）  ·  **5** 个 benchmark  ·  **10** 篇 survey  ·  2 项软件域对照
+**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **51** 项具身自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 14 ｜ L3 · 27 ｜ L4 · 1 触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
 
-[判级口径](#判级口径一句话决策) · [按改进对象索引](#按改进对象索引正交视图) · [L1](#l1--episode-内反馈恢复改进-reset-后清零) · [L2](#l2--经验留存改进持久但可执行动作集合不变) · [L3](#l3--agent-主导的能力扩张新增一个之前做不出的可执行动作) · [L4](#l4--rsi改进产生改进的机制本身) · [Benchmarks](#-benchmarks--datasets) · [Surveys](#-surveys) · [本体/形态](#-硬件本体--形态自进化相关但不判级) · [判级方法论](./GRADING.md) · [与 L0–L5 对照](./CROSSWALK.md) · [真机 know-how](./REAL_ROBOT_KNOWHOW.md) · [逐篇详表](./PAPERS.md) · [贡献](./CONTRIBUTING.md)
+**RUA 轨：** [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** — 完整的机制分级综述文章（12 节）：历史脉络、L1–L4 判据、系统解剖（软件改进机制 ⊕ 具身底座）、真伪验证、使能技术缺口、物理 L4/L5 结论，含两张图。
 - **[SURVEY.zh-CN.md](./SURVEY.zh-CN.md)** — 上述综述的中文版。
 - **[OPEN_SOURCE.md](./OPEN_SOURCE.md)** — 逐工作开源情况（全开源 FULL / 部分 PARTIAL / 未开源 NONE），仅计作者官方发布，附证据。
@@ -24,18 +25,30 @@
 
 </div>
 
-|  |  |  |  |
-|:--:|:--:|:--:|:--:|
-| 🧭 **[判级口径](#判级口径一句话决策)**<br/>一句话决策 | 🗂️ **[按级别](#清单)**<br/>L1 · L2 · L3 · L4 | 🎯 **[按改进对象](#按改进对象索引正交视图)**<br/>想改哪一层 | 🔎 **[全文发现](#全文精读揭示了什么)**<br/>读完 45 篇看到的 |
-| 📊 **[逐篇详表](./PAPERS.md)**<br/>判级+理由 | 📑 **[分级说明](./CLASSIFICATION.md)**<br/>判级重新推导 | 📚 **[Benchmarks & Surveys](#-benchmarks--datasets)** | 🤝 **[贡献](./CONTRIBUTING.md)** |
+| RUA 轨（参考归档，不评 L 级） | | | RSI 轨（L1–L4 分级） |
+|---|---|---|---|
+| 🤖 **[RUA 笔记](./notes/README.md)**<br/>逐篇：骨干模型、接口、结果 | 📊 **[基准结果](./BENCHMARKS.md)**<br/>逐工作基准、指标、头条结果 | 🔎 **[逐篇详表](./PAPERS.md)**<br/>判级+理由 | 🧭 **[判级口径](#track-2--rsi-判级口径一句话决策)**<br/>一句话决策 |
+| 🗂️ **[按级别](#清单)**<br/>L1 · L2 · L3 · L4 | 🎯 **[按改进对象](#按改进对象索引正交视图)**<br/>想改哪一层 | 📑 **[分级说明](./CLASSIFICATION.md)**<br/>判级重新推导 | 🤝 **[贡献](./CONTRIBUTING.md)**<br/>收录标准 |
 
 ---
 
 ## 这是什么
 
+本清单刻意分成两条轨：一条记录**机器人智能体怎么搭建、表现如何**，另一条分级评估**一个具身系统在多大程度上改变了自身**。
+
+### 轨道 1 · Robot-Use Agents (RUA)
+
+前沿 MLLM/VLM 作为智能体驱动物理机器人——写可执行策略代码（Code-as-Policy）、调用感知/原子动作工具，或跑 VLM+VLA/WAM 混合 harness。这些作为**能力参考**归档：骨干模型、接口、报告的基准结果。多数 RUA 系统是固定 harness、冻结权重，没有留存改进的闭环，因此**不评 L 级**。逐篇笔记见 [`notes/`](./notes/README.md)；基准结果汇总在 [`BENCHMARKS.md`](./BENCHMARKS.md)。
+
+### 轨道 2 · 具身自我改进 (RSI)
+
 一张**人工审核、按能力分级**的具身自我改进工作地图。每一项都已核到一手出处（arXiv / 会议），并按一条单一、可判定、无灰带的判据归入 **L1–L4**。目标：让从业者一眼看清**一个系统的自我改进到底强在哪一级**，而不是被"self-evolving / RSI"这类自称干扰。
 
-## 判级口径（一句话决策）
+### 两轨边界
+
+同时留存并演化工具/技能/playbook 的 RUA 工作进入 L1–L4 表，等级按"新增可执行单元"判据评定；无留存改进闭环的纯 RUA harness 只留在 RUA 轨。纯离线训练、无自我改进的端到端 VLA/WAM 不在 RSI 轨。
+
+## Track 2 · RSI 判级口径（一句话决策）
 
 > **这次自我改进之后，系统能执行的「动作/技能集合」有没有多出一个它之前执行不出来的动作？** — 没有 → **L2**；有 → **L3**。reset 后清零 → **L1**。改进「产生改进」的机制本身 → **L4**。
 
@@ -220,6 +233,22 @@
 - **From Sliding Windows to Self-evolving Lifelong Memory: VLA Memory Paradigms for Long-Horizon Robotics** · [arXiv:2610.23319](https://arxiv.org/abs/2610.23319) · `arXiv 2026` — VLA 专门的记忆分类综述，按作用域与持久性分五范式 + 一前沿；从记忆视角看具身自进化，以及受限时间上下文为何阻碍经验复用。
 - **Safety in Self-Evolving Agents: A Survey** · [arXiv:2610.00093](https://arxiv.org/abs/2610.00093) · `arXiv 2026` — 安全专项：一旦经验变成*可复用 state*（权重/记忆/工具/技能/工作流），过去事件就成为未来起因，某情境下无害的内容日后可能以更强的持久性、权限或范围产生作用。本节能力向条目的治理侧补充。
 
+## 🤖 轨道 1 · Robot-Use Agents（RUA）参考归档
+
+前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人。这些作为**能力参考**归档：多数为固定 harness / 冻结权重、无部署后改进闭环，因此不评 L 级。逐篇笔记（骨干、接口、基准结果、与自改进的关系）见 [`notes/README.md`](./notes/README.md)。
+
+| 分组 | 聚焦 | 工作 |
+|---|---|---|
+| **A. 闭源前沿模型 + 固定 harness** | 现成 VLM、感知/原子动作工具、条件链、第二实例叙述者 | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
+| **B. 开源权重 / 可重训 RUA** | 开源权重模型、统一 harness、仿真训练的代码动作智能体 | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
+| **C. Harness / 工具自动构造** | 编写并留存工具/技能的编程智能体；蒸馏成可复用程序的 harness | Harness² · URAI · Kinex · MAESTRO |
+| **D. 大规模诊断与基准** | 受控消融、harness 分类、触觉状态解释器、轨迹诊断 | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
+| **E. 邻近路线（边界）** | 隐动作路由、子任务条件化 WAM + 门控、引导冻结 VLA 的轨迹先验、意图 harness、跨本体 VLA、WAM 底座模型 | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
+
+**RUA 工作使用的基准：** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench。逐工作基准、环境、指标与头条结果汇总在 [`BENCHMARKS.md`](./BENCHMARKS.md)。成功率协议、工具集、记忆预算与评判器各不相同——**不是排行榜**。
+
+**边界规则：** 本轨记录*智能体如何搭建、表现如何*。一篇同时留存并演化工具/技能/playbook 的 RUA 工作进入上方 L1–L4 表，按"新增可执行单元"判据定级。
+
 ## 🤖 硬件本体 / 形态自进化（相关，但不判级）
 
 一个自然的问题是：机器人能不能进化自己的**物理身体**，而不只是软件？机器人**形态（morphology）**方向确有工作，但它落在本库判级轴之外，因此收在这里、不给 L 级。原因是方法论上的：这些系统**在仿真里搜索或 co-design 一个身体并在仿真里定稿**，新形态由**仿真任务得分**验证，任何真机环节都是离线演示、**不回传去影响形态搜索**。按本库判据——自改进须是自主、持续、且扎根于系统自身（物理）经验的——一个离线设计搜索产出的身体，不是*自进化*出来的可执行单元。这也正是 *Who Improves the Robot?* 综述所说的不满足 **physical grounding（物理落地）**：只有由"机器人行动时实际发生的结果"驱动（真实世界或物理仿真，并回传到下一轮）的改动才算数。目前没有任何被调研系统为"身体"闭合这个回路。
@@ -248,15 +277,22 @@
 
 ## 本仓库内容
 
+**RUA 轨**
+
+- [`notes/`](./notes/README.md) — 逐篇 RUA 阅读笔记（骨干、接口、结果、与自改进的关系）。
+- [`BENCHMARKS.md`](./BENCHMARKS.md) — 各 RUA 工作的基准、环境、指标与头条结果。
+
+**RSI 轨**
+
 - [`CLASSIFICATION.md`](./CLASSIFICATION.md) — **逐篇精读每篇工作后推导**出的 L1–L4 判级，边界 / 偏权重样本逐一给出判定理由。
 - [`GRADING.md`](./GRADING.md) — 判级方法论：L1–L4 判据的完整定义、决策流程、以及若干工作的全文精读机制卡。
 - [`PAPERS.md`](./PAPERS.md) — 逐篇详表：输入 / 演化对象 / 新增可执行单元 / 验证严格度 / 是否动底模 / 判级+理由 / 核验程度。
 - [`references.bib`](./references.bib) — 全部条目的 BibTeX。
-- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — 收录标准与条目格式。
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — 两轨的收录标准与条目格式。
 
 ## 贡献
 
-欢迎补充。每条新工作须：核到一手出处（arXiv / 会议）；按本清单判据标注级别并写明"新增的可执行单元（或无）"；附副轴标签。详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+欢迎补充任一轨。RUA 条目须核到一手出处，记录骨干 / 接口 / 结果；RSI 条目还须按本清单判据定级，写明"新增的可执行单元（或无）"，并附副轴标签。详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 维护者
 

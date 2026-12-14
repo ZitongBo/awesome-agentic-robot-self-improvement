@@ -1,40 +1,53 @@
 <div align="center">
 
-# Awesome Agentic Robot Self-Improvement [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
+# Awesome Robot-Use Agents (RUA) & Agentic Self-Improvement [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
 
-**A curated list of robot-use agents (RUA) and embodied self-improvement / RSI, for practitioners.**
+**A human-reviewed list on two parallel tracks: robot-use agents driving physical robots, and embodied self-improvement systems graded by how much they actually change.**
 
 **English** · [中文](./README.zh-CN.md)
 
-> Two tracks in one list: **RUA** — a frontier MLLM/VLM agent drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness; **RSI / self-evolution** — the system changes itself (policy / memory / skills / harness / diagnostic mechanism) from its own interaction experience.
-> RUA works with **no retained improvement loop** are archived as non-graded references under [RUA notes](./notes/README.md). RUA works that also retain and evolve tools/skills are graded **L1–L4** by the criterion below; plain offline training and end-to-end VLA/WAM work without self-improvement are out of the RSI track.
+> **Track 1 — Robot-Use Agents (RUA):** a frontier MLLM/VLM agent drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. Filed as capability references; most are fixed-harness / frozen-weight with no retained improvement loop, so they carry no L-grade.
+> **Track 2 — RSI / self-improvement:** the system changes itself (policy / memory / skills / harness / diagnostic mechanism) from its own interaction experience, graded **L1–L4** by the criterion below.
+> **Cross-listing:** an RUA work that also retains and evolves tools/skills/playbooks appears in both tracks; its grade is assigned by the RSI criterion. Plain offline training and end-to-end VLA/WAM work without self-improvement are out of the RSI track.
 
-![Scope](https://img.shields.io/badge/scope-agentic--robot%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
+![Scope](https://img.shields.io/badge/scope-robot--use--agent%20%2F%20self--improvement%20%2F%20physical--AI-blue?style=flat-square)
 ![Grading](https://img.shields.io/badge/grading-L1%E2%80%93L4%20by%20executable--action%20delta-f97316?style=flat-square)
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**62** embodied self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 at the lower bound)  ·  **22** core RUA works ｜ **6** neighboring-route boundary references  ·  **5** benchmarks  ·  **10** surveys  ·  2 software-domain references
+**22** core RUA works ｜ **6** neighboring-route boundary references  ·  **62** self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 at the lower bound)  ·  **5** RSI-auditing benchmarks  ·  **10** surveys  ·  2 software-domain references
 
-[Grading criterion](#grading-criterion-one-line-decision) · [Index by improvement target](#index-by-improvement-target-orthogonal-view) · [L1](#l1--in-episode-feedback-recovery-improvement-reset-to-zero) · [L2](#l2--retained-experience-persistent-but-the-executable-action-set-is-unchanged) · [L3](#l3--agent-driven-capability-expansion-a-new-previously-infeasible-executable-action) · [L4](#l4--rsi-improving-the-improvement-mechanism-itself) · [RUA notes](#-robot-use-agents-rua-non-graded-reference) · [Benchmarks](#-benchmarks--datasets) · [Surveys](#-surveys) · [Body & morphology](#-body--morphology-self-evolution-related-not-graded) · [Grading methodology](./GRADING.md) · [Crosswalk vs L0–L5](./CROSSWALK.md)
+**RUA track:** [RUA notes](./notes/README.md) · [Benchmarks & results](./BENCHMARKS.md)  ·  **RSI track:** [Grading criterion](#track-2--rsi-grading-criterion-one-line-decision) · [L1–L4 list](#the-list) · [Index by target](#index-by-improvement-target-orthogonal-view) · [Per-paper table](./PAPERS.md) · [Classification](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** — a full mechanism-graded survey article (12 sections): history, the L1–L4 criterion, system anatomy (software mechanism ⊕ embodied substrates), verification, enabling-technology gaps, and the physical-L4/L5 conclusion, with both figures. A Chinese version is at [`SURVEY.zh-CN.md`](./SURVEY.zh-CN.md).
 - **[OPEN_SOURCE.md](./OPEN_SOURCE.md)** — per-work open-source status (FULL / PARTIAL / NONE), authors-only releases, with evidence.
 - **[BENCHMARKS.md](./BENCHMARKS.md)** — reported benchmark results grouped by benchmark (LIBERO / RoboCasa / single-benchmark), with a loud non-comparability warning; a reading aid, not a leaderboard. · [Real-robot know-how](./REAL_ROBOT_KNOWHOW.md) · [Per-paper table](./PAPERS.md) · [RUA notes](./notes/README.md) · [Contributing](./CONTRIBUTING.md)
 
 </div>
 
-|  |  |  |  |
-|:--:|:--:|:--:|:--:|
-| 🧭 **[Grading criterion](#grading-criterion-one-line-decision)**<br/>one-line decision | 🗂️ **[By level](#the-list)**<br/>L1 · L2 · L3 · L4 | 🎯 **[By target](#index-by-improvement-target-orthogonal-view)**<br/>which layer to change | 🔎 **[Full-text findings](#what-the-full-text-reading-revealed)**<br/>what reading 45 revealed |
-| 📊 **[Per-paper table](./PAPERS.md)**<br/>grade + reasoning | 📑 **[Classification](./CLASSIFICATION.md)**<br/>grades re-derived | 📚 **[Benchmarks & surveys](#-benchmarks--datasets)** | 🤝 **[Contributing](./CONTRIBUTING.md)** |
+| RUA track (references, no L-grade) | | | RSI track (graded L1–L4) |
+|---|---|---|---|
+| 🤖 **[RUA notes](./notes/README.md)**<br/>one file per work: backbone, interface, results | 📊 **[Benchmarks](./BENCHMARKS.md)**<br/>per-work benchmark, metric, headline result | 🔎 **[Per-paper table](./PAPERS.md)**<br/>grade + reasoning | 🧭 **[Grading criterion](#track-2--rsi-grading-criterion-one-line-decision)**<br/>one-line decision |
+| 🗂️ **[By level](#the-list)**<br/>L1 · L2 · L3 · L4 | 🎯 **[By target](#index-by-improvement-target-orthogonal-view)**<br/>which layer to change | 📑 **[Classification](./CLASSIFICATION.md)**<br/>grades re-derived | 🤝 **[Contributing](./CONTRIBUTING.md)**<br/>inclusion criteria |
 
 ---
 
 ## What this is
 
-A human-reviewed, capability-graded map of embodied self-improvement. Every entry is verified against a primary source (arXiv / conference) and placed into **L1–L4** by a single, decidable criterion. The goal is to let practitioners see at a glance **how strong a system's self-improvement actually is**, rather than relying on self-described labels such as "self-evolving" or "RSI".
+This list keeps two tracks apart on purpose — one catalogs **how robot agents are built and perform**, the other grades **how much an embodied system changes itself**.
 
-## Grading criterion (one-line decision)
+### Track 1 · Robot-Use Agents (RUA)
+
+A frontier MLLM/VLM acts as the agent that drives a physical robot — writing executable policy code (Code-as-Policy), calling perception/atomic-action tools, or running a hybrid VLM+VLA/WAM harness. These are collected as **capability references**: the agent's backbone, interface, and reported benchmark results. Most RUA systems are fixed-harness and frozen-weight, with no post-deployment loop that retains improvements, so they are **not assigned an L-grade**. Per-work notes live in [`notes/`](./notes/README.md); benchmark results are tabulated in [`BENCHMARKS.md`](./BENCHMARKS.md).
+
+### Track 2 · Embodied self-improvement (RSI)
+
+A human-reviewed, capability-graded map of systems that change themselves from their own interaction experience. Every entry is verified against a primary source (arXiv / conference) and placed into **L1–L4** by a single, decidable criterion. The goal is to see at a glance **how strong a system's self-improvement actually is**, rather than relying on self-described labels such as "self-evolving" or "RSI".
+
+### Boundary between the tracks
+
+An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table; its grade is assigned by the "new executable unit" criterion. A plain RUA harness with no retained improvement loop stays in the RUA track only. Plain offline training and end-to-end VLA/WAM work without self-improvement are out of the RSI track.
+
+## Track 2 · RSI grading criterion (one-line decision)
 
 > **After this self-improvement, does the system's set of executable actions/skills gain one action it could not perform before?** — No → **L2**; Yes → **L3**. Wiped on reset → **L1**. Improves the mechanism that *produces* improvements → **L4**.
 
@@ -239,7 +252,7 @@ These evaluate the *capability of improving*, not just task success — directly
 - **From Sliding Windows to Self-evolving Lifelong Memory: VLA Memory Paradigms for Long-Horizon Robotics** · [arXiv:2610.23319](https://arxiv.org/abs/2610.23319) · `arXiv 2026` — a VLA-specific taxonomy of memory by scope and persistence (five paradigms + one frontier), the memory-centric view of embodied self-evolution and why limited temporal context blocks experience reuse.
 - **Safety in Self-Evolving Agents: A Survey** · [arXiv:2610.00093](https://arxiv.org/abs/2610.00093) · `arXiv 2026` — safety-focused: once experience becomes *reusable state* (weights, memory, tools, skills, workflows), past events become future causes, so content harmless in one context can later act with greater persistence, authority, or scope. The governance companion to the capability-focused entries here.
 
-## 🤖 Robot-Use Agents (RUA), non-graded reference
+## 🤖 Track 1 · Robot-Use Agents (RUA), reference archive
 
 A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. Per-work notes (backbone, interface, benchmark result, relation to self-improvement) are in [`notes/README.md`](./notes/README.md).
 
@@ -283,16 +296,22 @@ The most realistic path toward *physically grounded* self-evolution is **Real2Si
 
 ## Repository contents
 
+**RUA track**
+
+- [`notes/`](./notes/README.md) — one-file-per-work RUA reading notes (backbone, interface, results, relation to self-improvement).
+- [`BENCHMARKS.md`](./BENCHMARKS.md) — per-work benchmark, environment, metric, and headline result across the RUA works.
+
+**RSI track**
+
 - [`CLASSIFICATION.md`](./CLASSIFICATION.md) — the L1–L4 grade of every work **derived from a close reading of each paper**, with boundary / weight-leaning cases reasoned explicitly.
 - [`GRADING.md`](./GRADING.md) — the grading methodology: full definition of the L1–L4 criterion, the decision procedure, and full-text mechanism cards for in-depth works.
 - [`PAPERS.md`](./PAPERS.md) — the per-paper table: input / what evolves / new executable unit / validation strictness / weights touched / grade + reason / verification level.
-- [`notes/`](./notes/README.md) — one-file-per-work RUA reading notes (backbone, interface, results, relation to self-improvement).
 - [`references.bib`](./references.bib) — BibTeX for all entries.
-- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — inclusion criteria and entry format.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — inclusion criteria and entry format for both tracks.
 
 ## Contributing
 
-Contributions welcome. Each new entry must: cite a primary source (arXiv / conference); be graded by this list's criterion with the "new executable unit (or none)" stated; and carry the secondary tags. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+Contributions to either track are welcome. RUA entries cite a primary source and record backbone/interface/results; RSI entries must additionally be graded by this list's criterion with the "new executable unit (or none)" stated, and carry the secondary tags. See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Maintainer
 
