@@ -22,9 +22,6 @@
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
 |---|---|---|---|---|---|
-
-| Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
-|---|---|---|---|---|---|
 | **Inner Monologue** | [2207.05608](https://arxiv.org/abs/2207.05608) | Control Interface / Observation | prompt / 计划（回合内） | 🤖real | [inner-monologue.md](./rsi/inner-monologue.md) |
 | **CAPE** | [2211.09935](https://arxiv.org/abs/2211.09935) | Control Interface / Observation | prompt（前置条件纠正） | 🧪sim | [cape.md](./rsi/cape.md) |
 | **DoReMi** | [2307.00329](https://arxiv.org/abs/2307.00329) | Control Interface / Observation | prompt / 计划（回合内） | 🤖real | [doremi.md](./rsi/doremi.md) |
