@@ -15,7 +15,7 @@
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **56** 项 agentic 自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 16 ｜ L3 · 28 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
+**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **56** 项 agentic 自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 20 ｜ L3 · 24 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
 
 **RUA 轨：** [RUA 归档](#轨道-1--robot-use-agentsrua参考归档) · [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)**（待撰写）— 完整的机制分级综述文章（12 节）：历史脉络、L1–L4 判据、系统解剖（软件改进机制 ⊕ 具身底座）、真伪验证、使能技术缺口、物理 L4/L5 结论，含两张图。
@@ -173,8 +173,8 @@
 
 每个条目都核到一手来源，更深的工作读了全文。四条观察是人工评审能看出、而自动爬取清单写不出的：
 
-1. **代码正在取代权重，成为自改进的载体。** 真正更新模型权重的是少数（SEES、RoboClaw、带训练的 ENPIRE）；多数 L3 **冻结底层 VLA/VLM，只演化外面那层代码/技能/harness**（HarnessPAI、EmbodiedRSI、AdaHVLA、RPG、RegenHarness）。共识很清晰：robot data 贵、fine-tune 窄化泛化，而代码可诊断、可回滚、可跨任务迁移、无灾难性遗忘。
-2. **一行判据经受住了全文检验。** 精读最强的那批工作后，判级与摘要级判断**无一改变**——说明"是否新增一个先前不可行的可执行动作"这一问可操作、抗自我宣传。爱用"self-evolving / RSI"大词的论文，全文一看常露出更朴素的机制（如 ETA/OpenETA 的自改进实验**零晋升**，作者自称结论是关于 control 而非 performance）。
+1. **代码正在取代权重，成为自改进的载体。** 真正更新模型权重的是少数（SEES、RoboClaw、带训练的 ENPIRE）；多数系统 **冻结底层 VLA/VLM，只演化外面那层代码/技能/harness**（HarnessPAI、EmbodiedRSI、AdaHVLA、RPG、RegenHarness）。共识很清晰：robot data 贵、fine-tune 窄化泛化，而代码可诊断、可回滚、可跨任务迁移、无灾难性遗忘。
+2. **一行判据经受住了全文检验。** 精读最强的那批工作后，全文复核共下调七篇（SEES、RoboClaw、Criticality-WM、AdaHVLA、Skill-Space Shooting、EmbodiRSI、RegenHarness，均为 L3→L2）、无一上调——说明"是否新增一个先前不可行的可执行动作"这一问可操作、抗自我宣传。爱用"self-evolving / RSI"大词的论文，全文一看常露出更朴素的机制（如 ETA/OpenETA 的自改进实验**零晋升**，作者自称结论是关于 control 而非 performance）。
 3. **L3 拥挤，物理 L4 几乎空白。** 前沿能稳定产出新技能/新程序，但那个"产生技能的循环"本身仍是人手设计、固定不动。在真机上跨越 L3→L4——PhysEvo 只是触及下沿——是领域的下一个真问题。
 4. **"诚实验证"是强论文的隐性主线。** 最好的系统把大量工程花在"不骗自己"上——区分"工具返回成功/到达位姿/agent 自称完成"与"任务真的完成"（ETA 四道晋升门、RegenHarness 的 evidence-gated commit、RPG 的跨任务 merge 门、AdaHVLA 的 behavioral-attribution 门）。本清单秉持同样精神：不只收录谁**声称**自改进，而是记录谁的机制可验证、以及在本文证据里到底落地没有。
 
@@ -192,10 +192,10 @@
 
 | 改进对象 \ 级别 | L1 | L2 | L3 | L4（下沿） |
 |---|---|---|---|---|
-| **Model & Policy** | — | Axiom-0, FIND, Compounding Physical RSI, ESI, SEES, RoboClaw, Criticality-WM | AdaRSI | — |
+| **Model & Policy** | — | Axiom-0, FIND, Compounding Physical RSI, ESI, SEES, RoboClaw, Criticality-WM, EmbodiRSI, Skill-Space Shooting | AdaRSI | — |
 | **Memory & Knowledge** | — | ABot-AgentOS, ME-Brain, SafeMem, BATON | — | — |
-| **Skills & Behaviors** | — | EmbodiSkill, Harness VLA | ASPIRE, RATs, RoboSkill, LRLL, Voyager, Skill-Space Shooting, Skill-RSI, HERO | — |
-| **Harness & System** | EmbodiedSkills | — | Zetta, SHAPER, RoboHarness, GaP, RoboFoundry, HarnessPAI, AdaHVLA, CaP-X, ETA, ENPIRE, AgenticRobotics, RegenHarness, EmbodiedRSI, RPG | — |
+| **Skills & Behaviors** | — | EmbodiSkill, Harness VLA | ASPIRE, RATs, RoboSkill, LRLL, Voyager, Skill-RSI, HERO | — |
+| **Harness & System** | EmbodiedSkills | AdaHVLA, RegenHarness | Zetta, SHAPER, RoboHarness, GaP, RoboFoundry, HarnessPAI, CaP-X, ETA, ENPIRE, AgenticRobotics, EmbodiedRSI, RPG | — |
 | **Control Interface / Observation** | Inner Monologue, DoReMi, COME-robot, CAPE, REFLECT, CycleVLA, AgentChord, Intrinsic Reward | — | PhysEvo | — |
 | **Diagnostic / Meta 机制** | — | — | — | **PhysEvo（最弱）** |
 | **Embodiment（形态 / 硬件）** | — | — | — | — |
@@ -248,6 +248,13 @@
 - **RoboClaw: Agentic Framework for Scalable Long-Horizon Robotic Tasks** · [arXiv:2603.11558](https://arxiv.org/abs/2603.11558) · `arXiv 2026` · `L3`（偏权重）`🤖real` `📂open` — 正逆配对自重置采集 + 真机上迭代策略精炼。 · [📄 笔记](notes/rsi/roboclaw.md)
 - **Policy-Level RSI with a Criticality World Model** · [arXiv:2607.28251](https://arxiv.org/abs/2607.28251) · `arXiv 2026` · `L3`（偏权重）`🤖real｜🧪sim` `🔥weights` — 用执行结果训临界性世界模型，其风险分指导场景采集→重训专精策略；五个具身域失败率降 59–67%（移动/操作）与 8–25%（VLA）。 · [📄 笔记](notes/rsi/criticality-wm.md)
 
+- **EmbodiRSI: Recursive Self-Improvement for Data-Efficient Robot Adaptation** · [arXiv:2609.38905](https://arxiv.org/abs/2609.38905) · `arXiv 2026` · `L2` (权重型) `🤖real｜🧪sim` — real-to-sim-to-real：从部署场景建专属仿真，用执行反馈引导"纠错轨迹生成 + 定向采数据"；每子任务仅 10 条真机轨迹就达 83.1% 真机成功率（vs 200 条真机演示的 75.0%）。agent 决定采什么经验，但学习配方固定、改进落在策略权重里。 · [📄 笔记](notes/rsi/embodirsi.md)
+- **Skill-Space Shooting for Autonomous Robot Policy Improvement** · [arXiv:2609.38178](https://arxiv.org/abs/2609.38178) · `arXiv 2026` · `L2` (权重型) `🤖real` `code-as-policy` — 在**固定的、人教的技能空间**里找纠正，把验收通过的修补段转成策略训练信号（DAgger 式）跨任务共享；技能库本身不增长。 · [📄 笔记](notes/rsi/skill-space-shooting.md)
+
+### 协调代码 / 配置型 L2（agent 修订协调代码或 harness 配置，动作集不变）
+- **AdaHVLA: Adaptive Harnesses for Long-Horizon VLA Execution** · [arXiv:2609.29204](https://arxiv.org/abs/2609.29204) · `arXiv 2026` · `L2` (协调代码) `🤖real` `code-as-policy` `🧊frozen` — 多 agent 做**代码级 harness 修订**，保留 hypothesis-revision-效果图；补丁只修订四类固定协调决策（喂什么观测 / 何时推进 / 怎么纠偏 / 算不算完成），不新增可调用单元。 · [📄 笔记](notes/rsi/adahvla.md)
+- **RegenHarness: Robot Agent Harness with Evidence-Gated Recursive Self-Improvement** · [arXiv:2609.27612](https://arxiv.org/abs/2609.27612) · `arXiv 2026` · `L2` (配置型) `🤖real` `code-as-policy` — 修订 task template/routing/recovery 这层 **harness 配置**，技能提供者集合固定；自称 recursive 但未证"改进改进"这一步。 · [📄 笔记](notes/rsi/regenharness.md)
+
 ---
 
 ## L3 — Agent 主导的能力扩张（新增一个之前做不出的可执行动作）
@@ -264,9 +271,7 @@
 - **RoboSkill: A Skill Acquisition and Reuse Loop for Embodied Agents** · [arXiv:2609.37810](https://arxiv.org/abs/2609.37810) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` — Explore-Execute-Evolve 循环**演化技能库**；LIBERO-10 首回合 +12.5~25pt。 · [📄 笔记](notes/rsi/roboskill.md)
 - **CaP-X: Benchmarking and Improving Coding Agents for Robot Manipulation** · [arXiv:2603.22435](https://arxiv.org/abs/2603.22435) · `arXiv 2026` · `L3`（CaP-RL 变体动权重）`🤖real` `code-as-policy` `📂open` — CaP-Agent0 用执行反馈**合成新技能**；CaP-RL 另有权重级更新。 · [📄 笔记](notes/rsi/cap-x.md)
 - **HarnessPAI: An Evolving Harness for Physical AI** · [arXiv:2609.29166](https://arxiv.org/abs/2609.29166) · `arXiv 2026` · `L3` `🧪sim` `🧊frozen` — 从执行反馈修订**可执行任务程序**并留存失败修复知识；LIBERO-PRO +61.6pt（vs pi0.5）。 · [📄 笔记](notes/rsi/harnesspai.md)
-- **AdaHVLA: Adaptive Harnesses for Long-Horizon VLA Execution** · [arXiv:2609.29204](https://arxiv.org/abs/2609.29204) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` `🧊frozen` — 多 agent 做**代码级 harness 修订**，保留 hypothesis-revision-effect 图。 · [📄 笔记](notes/rsi/adahvla.md)
 - **ETA / OpenETA: A New Agentic Paradigm for Embodied Tasks** · [arXiv:2608.03924](https://arxiv.org/abs/2608.03924) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` `📂open` — Planner-Interface-World 环把交互转成**可复用技能/经验**。 · [📄 笔记](notes/rsi/eta.md)
-- **Skill-Space Shooting for Autonomous Robot Policy Improvement** · [arXiv:2609.38178](https://arxiv.org/abs/2609.38178) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` — 把纠正动作探索为**可复用短技能**并转成策略训练信号，跨任务共享。 · [📄 笔记](notes/rsi/skill-space-shooting.md)
 - **LRLL: Lifelong Robot Library Learning** · [arXiv:2406.18746](https://arxiv.org/abs/2406.18746) · `ICRA 2024` · `L3` `🤖real` `code-as-policy` — 提任务→存经验→蒸馏成**可复用策略/技能**（无梯度；经 LLM 编码生成新技能）。 · [📄 笔记](notes/rsi/lrll.md)
 - **Voyager: An Open-Ended Embodied Agent with LLMs**（Minecraft）· [arXiv:2305.16291](https://arxiv.org/abs/2305.16291) · `TMLR 2024` · `L3` `🧪sim` `code-as-policy` `📂open` — 自动课程 + 不断增长的可执行代码技能库 + 迭代自我验证（具身数字世界的奠基工作）。 · [📄 笔记](notes/rsi/voyager.md)
 - **AdaRSI: On-Demand Recursive Self-Improvement for Embodied Agents** · [arXiv:2610.20474](https://arxiv.org/abs/2610.20474) · `arXiv 2026` · `L3`（按需动权重）`🤖real` `🔥partial weights` — coding agent 先改技能/harness，再把持久失败归因为"怎么调"还是"能不能做"，只微调仍不可靠的子步骤；在 RoboCasa365 上新增可执行子步骤（未见组合任务 4.6%→13.8%），只用全量微调 28% 的 GPU 时间。 · [📄 笔记](notes/rsi/adarsi.md)
@@ -291,10 +296,8 @@
 
 - **ENPIRE: Agentic Robot Policy Self-Improvement in the Real World** · [arXiv:2606.19980](https://arxiv.org/abs/2606.19980) · `CoRL 2026` · `L3` `🤖real` `code-as-policy` — 自动重置/验证/rollout + 演化训练基础设施与算法代码（跨机群）。 · [📄 笔记](notes/rsi/enpire.md)
 - **You Don't Need To Stay in The Loop (AgenticRobotics)** · [arXiv:2608.07555](https://arxiv.org/abs/2608.07555) · `arXiv 2026` · `L3` `🧪sim` `code-as-policy` — 把 coding-agent 循环移植到机器人策略改进：LLM controller 跑证据门控、可审计晋升的 train-evaluate-improve 事务。作者明确它并不比人挑的 checkpoint 更好——价值在于让循环安全到人可以离开（误晋升 0.001/run；6/6 类篡改被抓）。 · [📄 笔记](notes/rsi/agentic-robotics.md)
-- **RegenHarness: Robot Agent Harness with Evidence-Gated Recursive Self-Improvement** · [arXiv:2609.27612](https://arxiv.org/abs/2609.27612) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` — 修订 task template/routing/recovery 代码；自称 recursive 但未证"改进改进"这一步。 · [📄 笔记](notes/rsi/regenharness.md)
 - **EmbodiedRSI: Active Continual Robot Learning via Hypothesis-Guided Co-Evolution** · [arXiv:2610.10498](https://arxiv.org/abs/2610.10498) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` `🧊frozen` — 自主决定下一步探索，把物理交互转成更好的代码/技能。 · [📄 笔记](notes/rsi/embodiedrsi.md)
 - **RPG: Reconstruct, Practice, Go Real — Guided Self-Improvement** · [arXiv:2610.02204](https://arxiv.org/abs/2610.02204) · `arXiv 2026` · `L3` `🤖real` — 无权重更新自改；develop 新 symbolic skills + refine + 改 system prompt；22 任务 28.6%→95.0%。 · [📄 笔记](notes/rsi/rpg.md)
-- **EmbodiRSI: Recursive Self-Improvement for Data-Efficient Robot Adaptation** · [arXiv:2609.38905](https://arxiv.org/abs/2609.38905) · `arXiv 2026` · `L3` `🤖real｜🧪sim` — real-to-sim-to-real：从部署场景建专属仿真，用执行反馈引导"纠错轨迹生成 + 定向采数据"；每子任务仅 10 条真机轨迹就达 83.1% 真机成功率（vs 200 条真机演示的 75.0%）。它修订的是自己的数据获取循环，够到 meta 边，但循环结构仍固定。 · [📄 笔记](notes/rsi/embodirsi.md)
 
 ### 软件域 L4 对照（非 physical AI，仅供参照）
 

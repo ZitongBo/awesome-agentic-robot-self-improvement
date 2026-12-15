@@ -47,7 +47,7 @@
 | **SimplEvo** | [2611.11509](https://arxiv.org/abs/2611.11509) | Memory & Knowledge | 自写文本记忆 | 🧪sim | [simplevo.md](./rsi/simplevo.md) |
 | **SERA** | [2610.29560](https://arxiv.org/abs/2610.29560) | Harness & System | 可编辑 harness（规划侧） | 🧪sim | [sera.md](./rsi/sera.md) |
 
-### L2 · 权重型（7，agent 决定改什么、优化器落到权重）
+### L2 · 权重型（9，agent 决定改什么、优化器落到权重）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
@@ -59,8 +59,18 @@
 | **SEES** | [2609.32698](https://arxiv.org/abs/2609.32698) | Model & Policy | VLA 适配器权重 | 🧪sim | [sees.md](./rsi/sees.md) |
 | **RoboClaw** | [2603.11558](https://arxiv.org/abs/2603.11558) | Model & Policy | 策略权重 + 自复位数据 | 🤖real | [roboclaw.md](./rsi/roboclaw.md) |
 | **Criticality World Model** | [2607.28251](https://arxiv.org/abs/2607.28251) | Model & Policy | 世界模型 + 专家策略权重 | 🧪+🤖 | [criticality-wm.md](./rsi/criticality-wm.md) |
+| **EmbodiRSI** | [2609.38905](https://arxiv.org/abs/2609.38905) | Model & Policy | 权重（agent 定向数据采集 + 纠正轨迹） | 🧪+🤖 | [embodirsi.md](./rsi/embodirsi.md) |
+| **Skill-Space Shooting** | [2609.38178](https://arxiv.org/abs/2609.38178) | Model & Policy | 权重（DAgger 纠正段；技能库固定） | 🤖real | [skill-space-shooting.md](./rsi/skill-space-shooting.md) |
 
-### L3 · agent 驱动的能力扩张（新可执行单元，22）
+### L2 · 协调代码 / 配置型（2，改 harness 协调代码或配置，动作集不变）
+
+
+| Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
+|---|---|---|---|---|---|
+| **AdaHVLA** | [2609.29204](https://arxiv.org/abs/2609.29204) | Harness & System | 协调代码补丁 + 假设-修订-效果图 | 🤖real | [adahvla.md](./rsi/adahvla.md) |
+| **RegenHarness** | [2609.27612](https://arxiv.org/abs/2609.27612) | Harness & System | harness 配置（模板 / 路由 / 恢复） | 🤖real | [regenharness.md](./rsi/regenharness.md) |
+
+### L3 · agent 驱动的能力扩张（新可执行单元，20）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
@@ -75,9 +85,7 @@
 | **RoboSkill** | [2609.37810](https://arxiv.org/abs/2609.37810) | Skills & Behaviors | 技能库（Explore–Execute–Evolve） | 🤖real | [roboskill.md](./rsi/roboskill.md) |
 | **CaP-X** | [2603.22435](https://arxiv.org/abs/2603.22435) | Harness & System | 代码技能（+CaP-RL 权重） | 🤖real | [cap-x.md](./rsi/cap-x.md) |
 | **HarnessPAI** | [2609.29166](https://arxiv.org/abs/2609.29166) | Harness & System | 可执行任务程序 + 修复知识 | 🧪sim | [harnesspai.md](./rsi/harnesspai.md) |
-| **AdaHVLA** | [2609.29204](https://arxiv.org/abs/2609.29204) | Harness & System | 代码级 harness + 假设-修订-效果图 | 🤖real | [adahvla.md](./rsi/adahvla.md) |
 | **ETA / OpenETA** | [2608.03924](https://arxiv.org/abs/2608.03924) | Harness & System | 技能 / 经验（零晋升实证） | 🤖real | [eta.md](./rsi/eta.md) |
-| **Skill-Space Shooting** | [2609.38178](https://arxiv.org/abs/2609.38178) | Skills & Behaviors | 短技能 + 训练信号 | 🤖real | [skill-space-shooting.md](./rsi/skill-space-shooting.md) |
 | **LRLL** | [2406.18746](https://arxiv.org/abs/2406.18746) | Skills & Behaviors | 技能/策略库（无梯度） | 🤖real | [lrll.md](./rsi/lrll.md) |
 | **Voyager** | [2305.16291](https://arxiv.org/abs/2305.16291) | Skills & Behaviors | 代码技能库 | 🧪sim | [voyager.md](./rsi/voyager.md) |
 | **AdaRSI** | [2610.20474](https://arxiv.org/abs/2610.20474) | Harness / Model | 代码 + 按需微调 | 🤖real | [adarsi.md](./rsi/adarsi.md) |
@@ -88,17 +96,15 @@
 | **TinyAstral** | [2610.41216](https://arxiv.org/abs/2610.41216) | Harness & System | harness → 蒸馏进 4B 学生 | 🧪sim | [tinyastral.md](./rsi/tinyastral.md) |
 | **EmbodiedEvo** | [2610.18867](https://arxiv.org/abs/2610.18867) | Skills & Behaviors | 代码技能 + 诊断经验 | 🧪sim | [embodiedevo.md](./rsi/embodiedevo.md) |
 
-### L3 · 自述"toward RSI"、机制仍是 L3（6）
+### L3 · 自述"toward RSI"、机制仍是 L3（4）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
 |---|---|---|---|---|---|
 | **ENPIRE** | [2606.19980](https://arxiv.org/abs/2606.19980) | Harness & System | 训练基础设施 + 算法代码 | 🤖real | [enpire.md](./rsi/enpire.md) |
 | **AgenticRobotics** | [2608.07555](https://arxiv.org/abs/2608.07555) | Harness & System | 证据门控的交易式改进 | 🧪sim | [agentic-robotics.md](./rsi/agentic-robotics.md) |
-| **RegenHarness** | [2609.27612](https://arxiv.org/abs/2609.27612) | Harness & System | 模板 / 路由 / 恢复代码 | 🤖real | [regenharness.md](./rsi/regenharness.md) |
 | **EmbodiedRSI** | [2610.10498](https://arxiv.org/abs/2610.10498) | Harness & System | 代码 / 技能（冻结基座） | 🤖real | [embodiedrsi.md](./rsi/embodiedrsi.md) |
 | **RPG** | [2610.02204](https://arxiv.org/abs/2610.02204) | Harness & System | 符号技能 + 系统提示 | 🤖real | [rpg.md](./rsi/rpg.md) |
-| **EmbodiRSI** | [2609.38905](https://arxiv.org/abs/2609.38905) | Harness & System | 数据采集回路 + 纠正轨迹 | 🧪+🤖 | [embodirsi.md](./rsi/embodirsi.md) |
 
 ### L4 · 改进"产生改进"的机制（1 + 2 下沿）
 
