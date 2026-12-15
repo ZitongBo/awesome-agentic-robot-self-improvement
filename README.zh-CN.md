@@ -17,7 +17,7 @@
 
 **22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **51** 项具身自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 14 ｜ L3 · 27 ｜ L4 · 1 触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
 
-**RUA 轨：** [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
+**RUA 轨：** [RUA 归档](#轨道-1--robot-use-agentsrua参考归档) · [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** — 完整的机制分级综述文章（12 节）：历史脉络、L1–L4 判据、系统解剖（软件改进机制 ⊕ 具身底座）、真伪验证、使能技术缺口、物理 L4/L5 结论，含两张图。
 - **[SURVEY.zh-CN.md](./SURVEY.zh-CN.md)** — 上述综述的中文版。
 - **[OPEN_SOURCE.md](./OPEN_SOURCE.md)** — 逐工作开源情况（全开源 FULL / 部分 PARTIAL / 未开源 NONE），仅计作者官方发布，附证据。
@@ -47,6 +47,22 @@
 ### 两轨边界
 
 同时留存并演化工具/技能/playbook 的 RUA 工作进入 L1–L4 表，等级按"新增可执行单元"判据评定；无留存改进闭环的纯 RUA harness 只留在 RUA 轨。纯离线训练、无自我改进的端到端 VLA/WAM 不在 RSI 轨。
+
+## 轨道 1 · Robot-Use Agents（RUA）参考归档
+
+前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人。这些作为**能力参考**归档：多数为固定 harness / 冻结权重、无部署后改进闭环，因此不评 L 级。逐篇笔记（骨干、接口、基准结果、与自改进的关系）见 [`notes/README.md`](./notes/README.md)。
+
+| 分组 | 聚焦 | 工作 |
+|---|---|---|
+| **A. 闭源前沿模型 + 固定 harness** | 现成 VLM、感知/原子动作工具、条件链、第二实例叙述者 | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
+| **B. 开源权重 / 可重训 RUA** | 开源权重模型、统一 harness、仿真训练的代码动作智能体 | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
+| **C. Harness / 工具自动构造** | 编写并留存工具/技能的编程智能体；蒸馏成可复用程序的 harness | Harness² · URAI · Kinex · MAESTRO |
+| **D. 大规模诊断与基准** | 受控消融、harness 分类、触觉状态解释器、轨迹诊断 | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
+| **E. 邻近路线（边界）** | 隐动作路由、子任务条件化 WAM + 门控、引导冻结 VLA 的轨迹先验、意图 harness、跨本体 VLA、WAM 底座模型 | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
+
+**RUA 工作使用的基准：** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench。逐工作基准、环境、指标与头条结果汇总在 [`BENCHMARKS.md`](./BENCHMARKS.md)。成功率协议、工具集、记忆预算与评判器各不相同——**不是排行榜**。
+
+**边界规则：** 本轨记录*智能体如何搭建、表现如何*。一篇同时留存并演化工具/技能/playbook 的 RUA 工作进入下方 L1–L4 表，按"新增可执行单元"判据定级。
 
 ## Track 2 · RSI 判级口径（一句话决策）
 
@@ -232,22 +248,6 @@
 - **A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve** · [arXiv:2507.21046](https://arxiv.org/abs/2507.21046) · `TMLR 2026` — 软件侧最系统的分类综述，沿四轴组织自进化（*evolve 什么*：模型/记忆/工具/工作流；*何时*；*如何*；*在哪*）。用来定位一个物理系统的改进回路究竟改在哪一层。
 - **From Sliding Windows to Self-evolving Lifelong Memory: VLA Memory Paradigms for Long-Horizon Robotics** · [arXiv:2610.23319](https://arxiv.org/abs/2610.23319) · `arXiv 2026` — VLA 专门的记忆分类综述，按作用域与持久性分五范式 + 一前沿；从记忆视角看具身自进化，以及受限时间上下文为何阻碍经验复用。
 - **Safety in Self-Evolving Agents: A Survey** · [arXiv:2610.00093](https://arxiv.org/abs/2610.00093) · `arXiv 2026` — 安全专项：一旦经验变成*可复用 state*（权重/记忆/工具/技能/工作流），过去事件就成为未来起因，某情境下无害的内容日后可能以更强的持久性、权限或范围产生作用。本节能力向条目的治理侧补充。
-
-## 🤖 轨道 1 · Robot-Use Agents（RUA）参考归档
-
-前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人。这些作为**能力参考**归档：多数为固定 harness / 冻结权重、无部署后改进闭环，因此不评 L 级。逐篇笔记（骨干、接口、基准结果、与自改进的关系）见 [`notes/README.md`](./notes/README.md)。
-
-| 分组 | 聚焦 | 工作 |
-|---|---|---|
-| **A. 闭源前沿模型 + 固定 harness** | 现成 VLM、感知/原子动作工具、条件链、第二实例叙述者 | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
-| **B. 开源权重 / 可重训 RUA** | 开源权重模型、统一 harness、仿真训练的代码动作智能体 | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
-| **C. Harness / 工具自动构造** | 编写并留存工具/技能的编程智能体；蒸馏成可复用程序的 harness | Harness² · URAI · Kinex · MAESTRO |
-| **D. 大规模诊断与基准** | 受控消融、harness 分类、触觉状态解释器、轨迹诊断 | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
-| **E. 邻近路线（边界）** | 隐动作路由、子任务条件化 WAM + 门控、引导冻结 VLA 的轨迹先验、意图 harness、跨本体 VLA、WAM 底座模型 | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
-
-**RUA 工作使用的基准：** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench。逐工作基准、环境、指标与头条结果汇总在 [`BENCHMARKS.md`](./BENCHMARKS.md)。成功率协议、工具集、记忆预算与评判器各不相同——**不是排行榜**。
-
-**边界规则：** 本轨记录*智能体如何搭建、表现如何*。一篇同时留存并演化工具/技能/playbook 的 RUA 工作进入上方 L1–L4 表，按"新增可执行单元"判据定级。
 
 ## 🤖 硬件本体 / 形态自进化（相关，但不判级）
 

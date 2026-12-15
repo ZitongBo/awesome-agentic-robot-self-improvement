@@ -17,7 +17,7 @@
 
 **22** core RUA works ｜ **6** neighboring-route boundary references  ·  **62** self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 at the lower bound)  ·  **5** RSI-auditing benchmarks  ·  **10** surveys  ·  2 software-domain references
 
-**RUA track:** [RUA notes](./notes/README.md) · [Benchmarks & results](./BENCHMARKS.md)  ·  **RSI track:** [Grading criterion](#track-2--rsi-grading-criterion-one-line-decision) · [L1–L4 list](#the-list) · [Index by target](#index-by-improvement-target-orthogonal-view) · [Per-paper table](./PAPERS.md) · [Classification](./CLASSIFICATION.md)
+**RUA track:** [RUA archive](#track-1--robot-use-agents-rua-reference-archive) · [RUA notes](./notes/README.md) · [Benchmarks & results](./BENCHMARKS.md)  ·  **RSI track:** [Grading criterion](#track-2--rsi-grading-criterion-one-line-decision) · [L1–L4 list](#the-list) · [Index by target](#index-by-improvement-target-orthogonal-view) · [Per-paper table](./PAPERS.md) · [Classification](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** — a full mechanism-graded survey article (12 sections): history, the L1–L4 criterion, system anatomy (software mechanism ⊕ embodied substrates), verification, enabling-technology gaps, and the physical-L4/L5 conclusion, with both figures. A Chinese version is at [`SURVEY.zh-CN.md`](./SURVEY.zh-CN.md).
 - **[OPEN_SOURCE.md](./OPEN_SOURCE.md)** — per-work open-source status (FULL / PARTIAL / NONE), authors-only releases, with evidence.
 - **[BENCHMARKS.md](./BENCHMARKS.md)** — reported benchmark results grouped by benchmark (LIBERO / RoboCasa / single-benchmark), with a loud non-comparability warning; a reading aid, not a leaderboard. · [Real-robot know-how](./REAL_ROBOT_KNOWHOW.md) · [Per-paper table](./PAPERS.md) · [RUA notes](./notes/README.md) · [Contributing](./CONTRIBUTING.md)
@@ -46,6 +46,22 @@ A human-reviewed, capability-graded map of systems that change themselves from t
 ### Boundary between the tracks
 
 An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table; its grade is assigned by the "new executable unit" criterion. A plain RUA harness with no retained improvement loop stays in the RUA track only. Plain offline training and end-to-end VLA/WAM work without self-improvement are out of the RSI track.
+
+## Track 1 · Robot-Use Agents (RUA), reference archive
+
+A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. Per-work notes (backbone, interface, benchmark result, relation to self-improvement) are in [`notes/README.md`](./notes/README.md).
+
+| Group | Focus | Works |
+|---|---|---|
+| **A. Closed-frontier-model + fixed harness** | Off-the-shelf VLM, perception/atomic-action tools, conditional chains, second-instance narrator | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
+| **B. Open-weight / retrainable RUA** | Open-weight models, unified harnesses, sim-trained code-action agents | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
+| **C. Harness / tool auto-construction** | Programming agents that build and persist tools/skills; harnesses distilled into reusable programs | Harness² · URAI · Kinex · MAESTRO |
+| **D. Large-scale diagnosis & benchmarks** | Controlled ablations, harness taxonomies, tactile state interpreters, trajectory diagnosis | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
+| **E. Neighboring routes (boundary)** | Latent action routing, subtask-conditioned WAM + gate, trajectory priors steering frozen VLA, intent harness, cross-embodiment VLA, WAM base model | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
+
+**Benchmarks used across RUA works:** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench. Per-work benchmark, environment, metric, and headline result are tabulated in [`BENCHMARKS.md`](./BENCHMARKS.md). Success rates use different protocols, tool sets, memory budgets, and checkers — **not a leaderboard**.
+
+**Boundary rule:** this track records *how the agent is built and how it performs*. An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table below, where its grade is assigned by the "new executable unit" criterion.
 
 ## Track 2 · RSI grading criterion (one-line decision)
 
@@ -251,22 +267,6 @@ These evaluate the *capability of improving*, not just task success — directly
 - **A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve** · [arXiv:2507.21046](https://arxiv.org/abs/2507.21046) · `TMLR 2026` — the most systematic software-side taxonomy, organizing self-evolution along four axes (*what* to evolve: model / memory / tools / workflow; *when*; *how*; *where*). A useful map for locating where a physical system's loop actually changes.
 - **From Sliding Windows to Self-evolving Lifelong Memory: VLA Memory Paradigms for Long-Horizon Robotics** · [arXiv:2610.23319](https://arxiv.org/abs/2610.23319) · `arXiv 2026` — a VLA-specific taxonomy of memory by scope and persistence (five paradigms + one frontier), the memory-centric view of embodied self-evolution and why limited temporal context blocks experience reuse.
 - **Safety in Self-Evolving Agents: A Survey** · [arXiv:2610.00093](https://arxiv.org/abs/2610.00093) · `arXiv 2026` — safety-focused: once experience becomes *reusable state* (weights, memory, tools, skills, workflows), past events become future causes, so content harmless in one context can later act with greater persistence, authority, or scope. The governance companion to the capability-focused entries here.
-
-## 🤖 Track 1 · Robot-Use Agents (RUA), reference archive
-
-A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. Per-work notes (backbone, interface, benchmark result, relation to self-improvement) are in [`notes/README.md`](./notes/README.md).
-
-| Group | Focus | Works |
-|---|---|---|
-| **A. Closed-frontier-model + fixed harness** | Off-the-shelf VLM, perception/atomic-action tools, conditional chains, second-instance narrator | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
-| **B. Open-weight / retrainable RUA** | Open-weight models, unified harnesses, sim-trained code-action agents | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
-| **C. Harness / tool auto-construction** | Programming agents that build and persist tools/skills; harnesses distilled into reusable programs | Harness² · URAI · Kinex · MAESTRO |
-| **D. Large-scale diagnosis & benchmarks** | Controlled ablations, harness taxonomies, tactile state interpreters, trajectory diagnosis | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
-| **E. Neighboring routes (boundary)** | Latent action routing, subtask-conditioned WAM + gate, trajectory priors steering frozen VLA, intent harness, cross-embodiment VLA, WAM base model | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
-
-**Benchmarks used across RUA works:** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench. Per-work benchmark, environment, metric, and headline result are tabulated in [`BENCHMARKS.md`](./BENCHMARKS.md). Success rates use different protocols, tool sets, memory budgets, and checkers — **not a leaderboard**.
-
-**Boundary rule:** this track records *how the agent is built and how it performs*. An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table above, where its grade is assigned by the "new executable unit" criterion.
 
 ## 🤖 Body & morphology self-evolution (related, not graded)
 
