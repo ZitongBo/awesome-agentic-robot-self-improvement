@@ -15,7 +15,7 @@
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**22** core RUA works ｜ **6** neighboring-route boundary references  ·  **56** agentic self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 20 ｜ L3 · 24 ｜ L4 · 1 + 2 at the lower bound)  ·  **5** RSI-auditing benchmarks  ·  **10** surveys  ·  2 software-domain references
+**25** core RUA works ｜ **6** neighboring-route boundary references  ·  **56** agentic self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 20 ｜ L3 · 24 ｜ L4 · 1 + 2 at the lower bound)  ·  **5** RSI-auditing benchmarks  ·  **16** surveys  ·  2 software-domain references
 
 **RUA track:** [RUA archive](#track-1--robot-use-agents-rua-reference-archive) · [RUA notes](./notes/README.md) · [Benchmarks & results](./BENCHMARKS.md)  ·  **RSI track:** [Grading criterion](#track-2--rsi-grading-criterion-one-line-decision) · [L1–L4 list](#the-list) · [Index by target](#index-by-improvement-target-orthogonal-view) · [Per-paper table](./PAPERS.md) · [Classification](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** *(planned, not yet published)* — a full mechanism-graded survey article (12 sections): history, the L1–L4 criterion, system anatomy (software mechanism ⊕ embodied substrates), verification, enabling-technology gaps, and the physical-L4/L5 conclusion, with both figures. A Chinese version is planned under the same path.
@@ -51,10 +51,10 @@ An RUA work that also retains and evolves tools/skills/playbooks moves into the 
 
 ## Track 1 · Robot-Use Agents (RUA), reference archive
 
-A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. 22 core works plus 6 boundary references, in five research-question groups:
+A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. 25 core works plus 6 boundary references, in five research-question groups:
 
-- **A. Closed-frontier-model + fixed harness** — Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell
-- **B. Open-weight / retrainable RUA** — Uni-Robot-Agent · ORA · PyRUA-Coder 1.0
+- **A. Closed-frontier-model + fixed harness** — Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell · Emerge-ICL
+- **B. Open-weight / retrainable RUA** — Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 · Emerge-Harness · Fast-RUA
 - **C. Harness / tool auto-construction** — Harness² · URAI · Kinex · MAESTRO
 - **D. Large-scale diagnosis & benchmarks** — X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis
 - **E. Neighboring routes (boundary only)** — [RoboLive](./notes/boundary/robolive.md) · [EmboEagle](./notes/boundary/emboeagle.md) · [Cairn](./notes/boundary/cairn.md) · [RobotUse](./notes/boundary/robotuse.md) · [VLA cross-embodiment](./notes/boundary/vla-cross-embodiment.md) · [Praxis-1](./notes/boundary/praxis-1.md)
@@ -67,27 +67,27 @@ Track 2 grades *how much* a system changes itself. This track asks a different q
 
 | Authority | An action is… | Who closes the loop | What the contract costs | Works |
 |---|---|---|---|---|
-| **S · Skill selection** | A choice from a fixed skill / policy set, nothing new written | The selected skill's own loop | Someone trains and serves every skill | — (boundary only: EmboEagle) |
-| **T · Tool orchestration** | A schema'd call to a tool that returns a measured result | The agent, between calls | Tool schemas and a supervisor that checks every motion | Reins · ANCHOR · Uni-Robot-Agent · ORA · Embo-Harness |
+| **S · Skill selection** | A choice from a fixed skill / policy set, nothing new written | The selected skill's own loop | Someone trains and serves every skill | Emerge-Harness (skill-specialized VLA experts) ｜ boundary only: EmboEagle |
+| **T · Tool orchestration** | A schema'd call to a tool that returns a measured result | The agent, between calls | Tool schemas and a supervisor that checks every motion | Reins · ANCHOR · Uni-Robot-Agent · ORA · Embo-Harness · Fast-RUA (3D perception tools) |
 | **C · Code synthesis** | An executable program composing perception, planning and control | The agent, inside the program it wrote | Primitives must exist to be composed | CARIO · LEAP · Compass · Obs-Guided Coordination · Harness² · URAI · Kinex · MAESTRO |
-| **P · Pose emission** | An end-effector pose or action chunk, resolved by IK | The agent, every turn | Paid per step, in agent turns and tokens | EVA |
+| **P · Pose emission** | An end-effector pose or action chunk, resolved by IK | The agent, every turn | Paid per step, in agent turns and tokens | EVA · Emerge-ICL (path pre-check + geometry override) |
 | **D · Native stack** | Code written against the robot's own API / CLI (ROS 2, vendor SDK) | The agent, in code running on the robot | Free — the robot already ships the interface | HexaShell · PyRUA-Coder |
 
 *RoboAgentLab* ([arXiv:2611.39431](https://arxiv.org/abs/2611.39431)) formalizes the same thing as action authority (fixed executor / tool orchestration / code synthesis) crossed with an observation grid (raw sensors / supplied perception tools / privileged state); S–D above is that axis read from the robot's side, with pose emission and the native stack split out because they behave differently in practice.
 
 ### Dimensions 2–6: what else the archive varies along
 
-| Dimension | Values | What it decides | Distribution across the 22 core works |
+| Dimension | Values | What it decides | Distribution across the 25 core works |
 |---|---|---|---|
 | **Observation channel** | Raw RGB(-D) only / supplied perception tools (calibrated depth, triangulation, tactile-as-text) / privileged simulator state | How much of the perception gap the agent must close with its own reasoning | Almost all supply perception tools; EVA is the raw-only case; ToaSt adds a tactile channel |
-| **Backbone & learning** | Closed, frozen / open-weight, frozen / open-weight, post-trained (sim RL) / a served policy model | The ceiling, and whether any of the gain sits in weights | closed 19 ｜ open-frozen 2 ｜ open post-trained 1 |
-| **Task type** | Manipulation / mobile manipulation / navigation / mixed | Which physical regime the result transfers to | manipulation 15 ｜ +mobile manipulation 3 ｜ +navigation 1 ｜ mixed 4 (types overlap) |
-| **Evidence environment** | Sim only / real only / both | How much of the claim is physically grounded | both 11 ｜ sim only 9 ｜ real only 2 |
-| **Relation to Track 2** | None / L1 / L2 / L3 / offline-trained | Whether the same system also retains an improvement | none 7 ｜ L1 6 ｜ L2 6 ｜ L3 2 ｜ offline 1 |
+| **Backbone & learning** | Closed, frozen / open-weight, frozen / open-weight, post-trained (sim RL) / a served policy model | The ceiling, and whether any of the gain sits in weights | closed 19 ｜ open-frozen 2 ｜ open post-trained 2 ｜ undisclosed 2 (Emerge-ICL, Emerge-Harness) ⚠️ |
+| **Task type** | Manipulation / mobile manipulation / navigation / mixed | Which physical regime the result transfers to | manipulation 17 ｜ +mobile manipulation 3 ｜ +navigation 1 ｜ mixed 4 ｜ ⚠️ 1 (Fast-RUA, abstract-level) (types overlap) |
+| **Evidence environment** | Sim only / real only / both | How much of the claim is physically grounded | both 12 ｜ sim only 11 ｜ real only 2 |
+| **Relation to Track 2** | None / L1 / L2 / L3 / offline-trained | Whether the same system also retains an improvement | none 8 ｜ L1 7 ｜ L2 6 ｜ L3 2 ｜ offline 2 |
 
 The first two dimensions describe **what the system looks like**; the last three describe **how hard the evidence is**. A row that is all-green on the first two and thin on the last three is the common case in this archive, and the reason the boundary rule below matters.
 
-### The 22 core works, classified
+### The 25 core works, classified
 
 | Work | Authority | Backbone & learning | Task type | Evidence | Track-2 relation |
 |---|---|---|---|---|---|
@@ -113,6 +113,9 @@ The first two dimensions describe **what the system looks like**; the last three
 | Astranomy | Three roles (direct / agentic / orchestrated) | Closed (Astra) | Manipulation | Sim only | Diagnostic |
 | ToaSt | P + C | Closed (Astra, Fable 5.2) | Tactile manipulation | Sim only | Diagnostic (perception tool) |
 | Trajectory Diagnosis | None — emits a report | Closed, frozen | Mixed (Casa365) | Sim only | L4 component |
+| Emerge-ICL | P + supervision (path pre-check, geometry override) | Frozen agent + VLA, undisclosed ⚠️ | Manipulation | Sim only | L1 (in-context) |
+| Emerge-Harness | S (skill request q=(k,l,b)) | Undisclosed; LoRA VLA experts ⚠️ | Manipulation | Sim + real | None (auto-retrain flywheel, no agent decision) |
+| Fast-RUA | T (3D perception tools) | Open, post-trained (SFT + sim RL) | ⚠️ (abstract-level) | Sim only | Offline-trained (not graded) |
 
 Boundary references are deliberately outside this table: RoboLive (latent action routing), EmboEagle (subtask-conditioned WAM + gate), Cairn (trajectory prior steering a frozen VLA), RobotUse (intent harness), the VLA cross-embodiment study, and Praxis-1 (a policy model, not an agent). They are catalogued because they are the routes an RUA is most often confused with, and their notes state the boundary explicitly.
 
@@ -333,6 +336,13 @@ These evaluate the *capability of improving*, not just task success — directly
 - **RoboDojo / LIBERO-Pro / RoboCasa / EmbodiedBench / RMBench** — evaluation suites used by many works above (see each entry).
 
 ## 📚 Surveys
+
+- **Towards Agentic Robots: Model, Data, Environment, and Harness** · [arXiv:2610.20442](https://arxiv.org/abs/2610.20442) — the first survey to place **harness** on equal footing with model / data / environment (4 domains, 17 categories). Its harness chapter's per-system *update mechanism* column ("Skill-library revision", "Registry promotion: live use untested", "Code frozen at deployment") is the survey-level mirror of this list's "new executable unit" column. · [📄 note](notes/surveys/towards-agentic-robots.md)
+- **Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches** · [arXiv:2612.01746](https://arxiv.org/abs/2612.01746) — 21 RUA frameworks compared on 5 design dimensions. Hard facts: **11/21 judge success with a foundation model and only 1 reports judge accuracy; no two frameworks share a benchmark.** The evidence behind this list's verification-strictness labels, plus a controlled-comparison protocol worth copying. · [📄 note](notes/surveys/agentic-ai-long-horizon.md)
+- **Beyond the Model: A Survey of Harness Software for Embodied Agents** · [preprints.org 202611.1642](https://www.preprints.org/manuscript/202611.1642) ⚠️ non-archival — defines embodied-agent **harness** as the software layer outside the model, with five responsibilities (planning / skill acquisition / memory / monitoring / **self-evolution** — the RSI interface slot). Cite as non-archival preprint. · [📄 note](notes/surveys/beyond-the-model-harness.md)
+- **Envisioning Agentic Robotics: A New Era of Robotic Systems** · [arXiv:2611.18359](https://arxiv.org/abs/2611.18359) — position + roadmap that names the RUA form: **Embodied System 2 = foundation model + embodied harness**; argues for dual-track evaluation (model capability ⊕ closed-loop system performance) and a sustained-autonomy endpoint. · [📄 note](notes/surveys/envisioning-agentic-robotics.md)
+- **Towards Embodied Agentic AI: Review and Classification of LLM- and VLM-Driven Robot Autonomy and Interaction** · [arXiv:2508.05294](https://arxiv.org/abs/2508.05294) — the engineering-ecosystem map (ROSA / RAI / BUMBLE / OM1 / MCP family), classified by integration mode (protocol / interface / orchestration / embedded); its Table II *Adaptation* column is the same question as this list's "improvement carrier" column. · [📄 note](notes/surveys/embodied-agentic-ai.md)
+- **Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show** · [arXiv:2612.06775](https://arxiv.org/abs/2612.06775) — the closest RSI-side companion: every reported gain traced to *which artifact changed / where feedback came from / against what control*. Supplies the concrete evaluation protocol this list's L4 criterion needs: paired design Δ(B), budget-as-vector, and three controls (fresh retries / frozen-revision / same logged trajectories). · [📄 note](notes/surveys/rsi-robot-experiments.md)
 
 - **Self-Evolving AI for Humanoids: Mechanisms, Safety, and Evaluation of Post-Deployment Self-Improvement** · [arXiv:2609.13236](https://arxiv.org/abs/2609.13236) — post-deployment self-evolution over policy/perception/memory/workflow/body, with four mechanisms (self-learning → self-adaptation → self-optimization → self-generation). · [📄 note](notes/surveys/self-evolving-humanoids.md)
 - **The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement** · [arXiv:2609.11873](https://arxiv.org/abs/2609.11873) — a roadmap for RSI across science / embodied / software, emphasizing evaluation and human control. · [📄 note](notes/surveys/last-ai.md)

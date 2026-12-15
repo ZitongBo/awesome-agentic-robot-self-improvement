@@ -73,7 +73,7 @@ Each adds at least one genuinely new executable unit: a new code skill (ASPIRE, 
 
 ## Benchmarks & surveys (not graded)
 
-Benchmarks: EmbodiedMemory-Bench, EmbodiedGovBench (+ the aggregate evaluation-suites entry). Surveys: Self-Evolving AI for Humanoids; Toward Genuine RSI; Self-evolving Embodied AI; Self-Evolving AI Agents (software). These are evaluation/landscape references, not systems, so they carry no L-grade.
+Benchmarks: EmbodiedMemory-Bench, EmbodiedGovBench (+ the aggregate evaluation-suites entry). Surveys (16, see `notes/surveys/`): the RSI-side set (Humanoids; Toward Genuine RSI; Self-evolving Embodied AI; Who Improves the Robot?; RSI in Physical AI; Weights or Skills?; software-domain: Comprehensive / What-When-How-Where / Safety) plus the December RUA-side additions (Towards Agentic Robots 2610.20442; Agentic AI for Long-Horizon 2612.01746; Beyond the Model 202611.1642; Envisioning Agentic Robotics 2611.18359; Towards Embodied Agentic AI 2508.05294; RSI in Embodied Agents 2612.06775). These are evaluation/landscape references, not systems, so they carry no L-grade. RUA archive grew 22 → 25 core works (Emerge-ICL / Emerge-Harness / Fast-RUA, abstract-level notes; no L-grade, see Track 1).
 
 ## Two structural gaps surfaced by the re-classification (unchanged, re-confirmed)
 

@@ -15,7 +15,7 @@
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **56** 项 agentic 自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 20 ｜ L3 · 24 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
+**25** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **56** 项 agentic 自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 20 ｜ L3 · 24 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **16** 篇 survey  ·  2 项软件域对照
 
 **RUA 轨：** [RUA 归档](#轨道-1--robot-use-agentsrua参考归档) · [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)**（待撰写）— 完整的机制分级综述文章（12 节）：历史脉络、L1–L4 判据、系统解剖（软件改进机制 ⊕ 具身底座）、真伪验证、使能技术缺口、物理 L4/L5 结论，含两张图。
@@ -52,10 +52,10 @@
 
 ## 轨道 1 · Robot-Use Agents（RUA）参考归档
 
-前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人。这些作为**能力参考**归档：多数为固定 harness / 冻结权重、无部署后改进闭环，因此不评 L 级。22 篇核心工作 + 6 篇边界对照，按研究问题分五组：
+前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人。这些作为**能力参考**归档：多数为固定 harness / 冻结权重、无部署后改进闭环，因此不评 L 级。25 篇核心工作 + 6 篇边界对照，按研究问题分五组：
 
-- **A. 闭源前沿模型 + 固定 harness** — Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell
-- **B. 开源权重 / 可重训 RUA** — Uni-Robot-Agent · ORA · PyRUA-Coder 1.0
+- **A. 闭源前沿模型 + 固定 harness** — Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell · Emerge-ICL
+- **B. 开源权重 / 可重训 RUA** — Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 · Emerge-Harness · Fast-RUA
 - **C. Harness / 工具自动构造** — Harness² · URAI · Kinex · MAESTRO
 - **D. 大规模诊断与基准** — X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis
 - **E. 邻近路线（仅作边界）** — [RoboLive](./notes/boundary/robolive.md) · [EmboEagle](./notes/boundary/emboeagle.md) · [Cairn](./notes/boundary/cairn.md) · [RobotUse](./notes/boundary/robotuse.md) · [VLA cross-embodiment](./notes/boundary/vla-cross-embodiment.md) · [Praxis-1](./notes/boundary/praxis-1.md)
@@ -68,27 +68,27 @@
 
 | 权限 | 一个动作是…… | 谁闭合回路 | 这个契约的代价 | 工作 |
 |---|---|---|---|---|
-| **S · 选技能** | 从固定技能/策略集合里挑一个，不写新东西 | 被选中技能自己的回路 | 每个技能都得有人训练并服务 | —（仅边界：EmboEagle） |
-| **T · 调工具** | 一次带 schema 的调用，返回可测量的结果 | 智能体，调用之间 | 要写工具 schema，要一个逐动作校验的 supervisor | Reins · ANCHOR · Uni-Robot-Agent · ORA · Embo-Harness |
+| **S · 选技能** | 从固定技能/策略集合里挑一个，不写新东西 | 被选中技能自己的回路 | 每个技能都得有人训练并服务 | Emerge-Harness（技能专属 VLA 专家）｜仅边界：EmboEagle |
+| **T · 调工具** | 一次带 schema 的调用，返回可测量的结果 | 智能体，调用之间 | 要写工具 schema，要一个逐动作校验的 supervisor | Reins · ANCHOR · Uni-Robot-Agent · ORA · Embo-Harness · Fast-RUA（3D 感知工具） |
 | **C · 写代码** | 一段可执行程序，自己组合感知、规划与控制 | 智能体，在它写出的程序里 | 得有基元可组合 | CARIO · LEAP · Compass · Obs-Guided Coordination · Harness² · URAI · Kinex · MAESTRO |
-| **P · 发位姿** | 一个末端位姿或动作 chunk，由 IK 解析 | 智能体，每一轮 | 按步付费，付的是 agent 轮次与 token | EVA |
+| **P · 发位姿** | 一个末端位姿或动作 chunk，由 IK 解析 | 智能体，每一轮 | 按步付费，付的是 agent 轮次与 token | EVA · Emerge-ICL（路径预检 + 几何覆盖） |
 | **D · 打原生栈** | 对着机器人自带 API/CLI 写代码（ROS 2、厂商 SDK） | 智能体，在机器人上跑的代码里 | 免费——机器人本来就带这个接口 | HexaShell · PyRUA-Coder |
 
 *RoboAgentLab*（[arXiv:2611.39431](https://arxiv.org/abs/2611.39431)）把同一件事形式化为「动作权限（固定执行器 / 工具编排 / 代码合成）× 观测网格（原始传感器 / 提供的感知工具 / 特权状态）」。上面的 S–D 就是它的动作轴，从机器人一侧读，把「发位姿」和「原生栈」单独拆出来，因为这两档在实际系统里行为差异很大。
 
 ### 维度 2–6：这份档还在哪些维度上分化
 
-| 维度 | 取值 | 它决定什么 | 22 篇核心工作的分布 |
+| 维度 | 取值 | 它决定什么 | 25 篇核心工作的分布 |
 |---|---|---|---|
 | **观测通道** | 仅原始 RGB(-D) / 提供的感知工具（标定深度、三角化、触觉转文本）/ 特权仿真状态 | 感知缺口有多少得靠智能体自己推理补 | 几乎都提供感知工具；仅原始通道的是 EVA；ToaSt 加了触觉通道 |
-| **骨干与学习** | 闭源冻结 / 开源冻结 / 开源后训练（仿真 RL）/ 直接调用策略模型 | 天花板在哪，以及增益是否有任何部分进了权重 | 闭源 19 ｜ 开源冻结 2 ｜ 开源后训练 1 |
-| **任务类型** | 操作 / 移动操作 / 导航 / 混合 | 结论能迁到哪种物理形态 | 操作 15 ｜ 另含移动操作 3 ｜ 另含导航 1 ｜ 混合 4（类别有重叠） |
-| **验证环境** | 仅仿真 / 仅真机 / 两者都有 | 主张有多少是物理落地的 | 两者 11 ｜ 仅仿真 9 ｜ 仅真机 2 |
-| **与轨道 2 的关系** | 无 / L1 / L2 / L3 / 离线训练 | 同一个系统是否也留存了改进 | 无 7 ｜ L1 6 ｜ L2 6 ｜ L3 2 ｜ 离线 1 |
+| **骨干与学习** | 闭源冻结 / 开源冻结 / 开源后训练（仿真 RL）/ 直接调用策略模型 | 天花板在哪，以及增益是否有任何部分进了权重 | 闭源 19 ｜ 开源冻结 2 ｜ 开源后训练 2 ｜ 未披露 2（Emerge-ICL、Emerge-Harness）⚠️ |
+| **任务类型** | 操作 / 移动操作 / 导航 / 混合 | 结论能迁到哪种物理形态 | 操作 17 ｜ 另含移动操作 3 ｜ 另含导航 1 ｜ 混合 4 ｜ ⚠️ 1（Fast-RUA，摘要级）（类别有重叠） |
+| **验证环境** | 仅仿真 / 仅真机 / 两者都有 | 主张有多少是物理落地的 | 两者 12 ｜ 仅仿真 11 ｜ 仅真机 2 |
+| **与轨道 2 的关系** | 无 / L1 / L2 / L3 / 离线训练 | 同一个系统是否也留存了改进 | 无 8 ｜ L1 7 ｜ L2 6 ｜ L3 2 ｜ 离线 2 |
 
 前两维描述**系统长什么样**，后三维描述**证据有多硬**。前两维全绿、后三维很薄，是这份档里最常见的形态——也正是下面那条边界规则存在的理由。
 
-### 22 篇核心工作的分类表
+### 25 篇核心工作的分类表
 
 | 工作 | 权限 | 骨干与学习 | 任务类型 | 验证环境 | 与轨道 2 的关系 |
 |---|---|---|---|---|---|
@@ -114,6 +114,9 @@
 | Astranomy | 三角色（direct / agentic / orchestrated） | 闭源（Astra） | 操作 | 仅仿真 | 诊断 |
 | ToaSt | P + C | 闭源（Astra、Fable 5.2） | 触觉操作 | 仅仿真 | 诊断（感知工具） |
 | Trajectory Diagnosis | 无——只产出报告 | 闭源冻结 | 混合（Casa365） | 仅仿真 | L4 组件 |
+| Emerge-ICL | P + 监督（路径预检、几何覆盖） | 冻结 agent + VLA，未披露 ⚠️ | 操作 | 仅仿真 | L1（上下文内） |
+| Emerge-Harness | S（技能请求 q=(k,l,b)） | 未披露；LoRA VLA 专家 ⚠️ | 操作 | 仿真 + 真机 | 无（自动回训飞轮，无 agent 决策） |
+| Fast-RUA | T（3D 感知工具） | 开源，后训练（SFT + 仿真 RL） | ⚠️（摘要级） | 仅仿真 | 离线训练（不定级） |
 
 6 篇边界对照刻意不放进这张表：RoboLive（隐动作路由）、EmboEagle（子任务条件化 WAM + 门控）、Cairn（轨迹先验引导冻结 VLA）、RobotUse（意图 harness）、VLA 跨本体研究、Praxis-1（策略模型，不是 agent）。收它们是因为这是 RUA 最容易被混淆的几条路线，各自笔记里都写明了边界。
 
@@ -325,6 +328,13 @@
 - **RoboDojo / LIBERO-Pro / RoboCasa / EmbodiedBench / RMBench** — 上述多篇工作的评测场（见各条目）。
 
 ## 📚 Surveys
+
+- **Towards Agentic Robots: Model, Data, Environment, and Harness** · [arXiv:2610.20442](https://arxiv.org/abs/2610.20442) — 第一篇把 **harness** 与 model / data / environment 平级的全景综述（4 域 17 类）。其 harness 章逐系统的 *update mechanism* 列（"Skill-library revision"、"Registry promotion: live use untested"、"Code frozen at deployment"）正是本库"新增可执行单元"列的综述级镜像。 · [📄 笔记](notes/surveys/towards-agentic-robots.md)
+- **Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches** · [arXiv:2612.01746](https://arxiv.org/abs/2612.01746) — 21 个 RUA 框架 × 5 设计维度对比。硬事实：**11/21 用基础模型判成败、仅 1 篇报判定准确率；无任何两框架共用 benchmark**——这是本库验证严格性标签的直接证据，另附一份值得照抄的对照协议。 · [📄 笔记](notes/surveys/agentic-ai-long-horizon.md)
+- **Beyond the Model: A Survey of Harness Software for Embodied Agents** · [preprints.org 202611.1642](https://www.preprints.org/manuscript/202611.1642) ⚠️ 非归档 — 把具身 agent **harness** 定义为模型之外的软件层，五职责（planning / skill acquisition / memory / monitoring / **self-evolution**，最后者即 RSI 接口位）。引用须标注非归档预印本。 · [📄 笔记](notes/surveys/beyond-the-model-harness.md)
+- **Envisioning Agentic Robotics: A New Era of Robotic Systems** · [arXiv:2611.18359](https://arxiv.org/abs/2611.18359) — 给 RUA 形态命名的立场 + 路线图：**Embodied System 2 = 基座模型 + embodied harness**；主张双轨评测（模型能力 ⊕ 闭环系统性能），终点是 sustained autonomy。 · [📄 笔记](notes/surveys/envisioning-agentic-robotics.md)
+- **Towards Embodied Agentic AI: Review and Classification of LLM- and VLM-Driven Robot Autonomy and Interaction** · [arXiv:2508.05294](https://arxiv.org/abs/2508.05294) — 工程生态地图（ROSA / RAI / BUMBLE / OM1 / MCP 系），按集成方式四分（protocol / interface / orchestration / embedded）；Table II 的 Adaptation 列与本库"改进载体"列同构。 · [📄 笔记](notes/surveys/embodied-agentic-ai.md)
+- **Recursive Self-Improvement in Embodied Agents: What the Robot Experiments Show** · [arXiv:2612.06775](https://arxiv.org/abs/2612.06775) — 与本库定位最像的 RSI 侧综述：每个 reported gain 追溯到改动工件 / 反馈来源 / 评估对照。给出本库 L4 判据所需的可操作评测协议：配对设计 Δ(B)、预算作向量、三重对照（fresh retries / 冻结修订 / 相同 logged 轨迹）。 · [📄 笔记](notes/surveys/rsi-robot-experiments.md)
 
 - **Self-Evolving AI for Humanoids: Mechanisms, Safety, and Evaluation of Post-Deployment Self-Improvement** · [arXiv:2609.13236](https://arxiv.org/abs/2609.13236) — 人形部署后自进化综述：policy/perception/memory/workflow/body 五维，自学习→自适应→自优化→自生成四机制。 · [📄 笔记](notes/surveys/self-evolving-humanoids.md)
 - **The Last AI Built by Humans: Toward Genuine Recursive Self-Improvement** · [arXiv:2609.11873](https://arxiv.org/abs/2609.11873) — 跨科学/具身/软件的 RSI 路线图，强调评估与人类控制。 · [📄 笔记](notes/surveys/last-ai.md)

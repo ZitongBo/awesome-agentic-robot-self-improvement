@@ -8,7 +8,7 @@
 
 **自我改进笔记**（`rsi/`、`boundary/`）：字段头三行 —— ① arXiv / venue /（已知才写机构）；② 级别 ｜ 改进对象 ｜ 改进载体；③ 骨干 ｜ 执行环境 ｜ 核验 ｜ 开源；正文五节 —— **一句话 / 机制 / 新增的可执行单元 / 评测与数字 / 局限 · 为什么定这一级**。
 
-**RUA 笔记**（根目录 22 篇）：字段为 路线 / 基座模型 / 动作接口 / 环境 / 开源 / Verif，正文为 动机 / 架构与机制 / 工具·接口 / 评测与结果 / 结论与局限 / 与自改进的关系。
+**RUA 笔记**（根目录 25 篇）：字段为 路线 / 基座模型 / 动作接口 / 环境 / 开源 / Verif，正文为 动机 / 架构与机制 / 工具·接口 / 评测与结果 / 结论与局限 / 与自改进的关系。
 
 **RUA 与自改进的关系**标记：**L1** 回合内反馈、reset 归零 ｜ **L2** 有留存但不新增可执行动作 ｜ **L3** 新增了此前不可执行的动作/技能 ｜ **L4** 改进"产生改进"的机制本身 ｜ **offline** 纯离线训练、无在线回路 ｜ **diagnostic** 诊断/消融研究，无自改进主张。⚠️ = 判级或事实待全文复核。
 
@@ -136,7 +136,7 @@
 | VLA 跨本体失效模式 | [2611.41730](https://arxiv.org/abs/2611.41730) | 失效模式分析 | 诊断研究，不提供自改进回路 | [vla-cross-embodiment.md](./boundary/vla-cross-embodiment.md) |
 | Praxis-1 | [2612.04352](https://arxiv.org/abs/2612.04352) | WAM 基座模型 | 被 harness 调用的策略，不是 agent | [praxis-1.md](./boundary/praxis-1.md) |
 
-## C. 综述笔记（10）
+## C. 综述笔记（16）
 
 | Survey | arXiv | 类型 | 一句话用处 | Note |
 |---|---|---|---|---|
@@ -149,11 +149,17 @@
 | Comprehensive Survey of Self-Evolving AI Agents | [2508.07407](https://arxiv.org/abs/2508.07407) | 软件侧 | 跨域对照：软件域已有完整 L4 | [comprehensive-self-evolving-agents.md](./surveys/comprehensive-self-evolving-agents.md) |
 | What, When, How, Where | [2507.21046](https://arxiv.org/abs/2507.21046) | 软件侧（TMLR 2026） | 四轴坐标系，定位"在哪一层改" | [what-when-how-where.md](./surveys/what-when-how-where.md) |
 | VLA Lifelong Memory | [2610.23319](https://arxiv.org/abs/2610.23319) | VLA 记忆 | 解释为什么 L2 里记忆型最多 | [vla-memory.md](./surveys/vla-memory.md) |
+| Towards Agentic Robots | [2610.20442](https://arxiv.org/abs/2610.20442) | 全景（4 域 17 类） | harness 与 Model/Data/Environment 平级；Update 列可与 PAPERS"新增可执行单元"互校 | [towards-agentic-robots.md](./surveys/towards-agentic-robots.md) |
+| Agentic AI for Long-Horizon Robotic Tasks | [2612.01746](https://arxiv.org/abs/2612.01746) | 21 框架横评（5 维） | "11/21 用模型判成败、1/21 报准确率、零共同 benchmark"支撑验证严格性 | [agentic-ai-long-horizon.md](./surveys/agentic-ai-long-horizon.md) |
+| Beyond the Model (Harness Software) | [preprints 202611.1642](https://www.preprints.org/manuscript/202611.1642) ⚠️非归档 | harness 软件层 | 五职责含 self-evolution（RSI 接口位）；引用须标注非归档 | [beyond-the-model-harness.md](./surveys/beyond-the-model-harness.md) |
+| Envisioning Agentic Robotics | [2611.18359](https://arxiv.org/abs/2611.18359) | 立场 + 路线图 | "Embodied System 2 = 基座模型 + embodied harness"命名 | [envisioning-agentic-robotics.md](./surveys/envisioning-agentic-robotics.md) |
+| Towards Embodied Agentic AI | [2508.05294](https://arxiv.org/abs/2508.05294) | 分类综述（工程生态） | Table II Adaptation 列与 PAPERS"改进载体"列同构 | [embodied-agentic-ai.md](./surveys/embodied-agentic-ai.md) |
+| RSI in Embodied Agents: What the Robot Experiments Show | [2612.06775](https://arxiv.org/abs/2612.06775) | RSI 实验设计 | Δ(B) 配对对照 + 预算向量 + 三重对照，可直接抄进评测协议 | [rsi-robot-experiments.md](./surveys/rsi-robot-experiments.md) |
 | Safety in Self-Evolving Agents | [2610.00093](https://arxiv.org/abs/2610.00093) | 安全 / 治理 | "经验变成可复用状态"的风险面 | [safety-self-evolving.md](./surveys/safety-self-evolving.md) |
 
 ---
 
-## D. RUA 笔记（22 篇，根目录；分组见下）
+## D. RUA 笔记（25 篇，根目录；分组见下）
 
 
 ## A. Closed-frontier-model + fixed harness
@@ -168,6 +174,7 @@
 | Compass | [2611.37941](https://arxiv.org/html/2611.37941v1) | GPT-6-Astra + compiled task field · frozen VLA chunks | 🤖real dual-arm ARX X5 | 4 real tasks 6.7%→76.7% avg SR | [compass.md](./compass.md) |
 | Observation-Guided Coordination | [2612.12633](https://arxiv.org/abs/2612.12633) | coding planner + VLA tool with internal Monitor | 🧪 RoboCasa | 50 tasks×30 85.60% (no-memory 66.13%); VLA calls −15.5% | [obs-handoff.md](./obs-handoff.md) |
 | HexaShell | [2610.23479](https://arxiv.org/html/2610.23479v1) | Codex + GPT-6-Astra · one Python cell per round | 🧪 RoboDojo + 🤖 | RoboDojo 39.7% SR / 48.0 progress; triangulation +8.7 vs depth net | [hexashell.md](./hexashell.md) |
+| Emerge-ICL | [2612.22199](https://arxiv.org/abs/2612.22199) | frozen agent + VLA · 路径预检 + 交互上下文 | 🧪 RoboDojo, LIBERO | RoboDojo 69.90 progress（Hybrid 62.60）；LIBERO 2k 回合 98.3% | [emerge-icl.md](./emerge-icl.md) |
 
 ## B. Open-weight / retrainable RUA
 
@@ -176,6 +183,8 @@
 | Uni-Robot-Agent | [2611.01560](https://arxiv.org/pdf/2611.01560) | Qwen3.8-FlashNext · shared tool API; CaP/Hybrid/Clean | 🧪 RoboDojo + 🤖 19 tasks | RoboDojo 31.39 (vs Astra–RoboProbe 28.97) | [uni-robot-agent.md](./uni-robot-agent.md) |
 | ORA | blog (UCSD Hao AI Lab) | DeepSeek-V4.1-Flash · ReAct, no VLA | 🧪 RoboTwin C2R, LIBERO-Pro | RoboTwin 69.2%; LIBERO-Pro 81.4% | [ora.md](./ora.md) |
 | PyRUA-Coder 1.0 | [2612.17172](https://arxiv.org/abs/2612.17172) | 27B code-action agent · RCD + RL, sim-trained | 🧪 4 sim + 🤖 Franka FR3 dual-arm | tokens −18–45×; ~1s/round; RoboTwin 2.0 57.1%, 3.8× strongest VLA/WAM | [pyrua-coder.md](./pyrua-coder.md) |
+| Emerge-Harness | [2612.22178](https://arxiv.org/abs/2612.22178) | 主 agent + LoRA VLA 专家 · 技能请求 q=(k,l,b) | 🧪+🤖 | ⚠️ 摘要级，数字待全文 | [emerge-harness.md](./emerge-harness.md) |
+| Fast-RUA | [2612.06021](https://arxiv.org/abs/2612.06021) | 开源模型 · 3D 感知工具直调，SFT+RL | 🧪sim | ⚠️ 摘要级；工具调用 <1s | [fast-rua.md](./fast-rua.md) |
 
 ## C. Harness / tool auto-construction and evolution
 
