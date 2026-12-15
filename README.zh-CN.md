@@ -15,7 +15,7 @@
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **62** 项具身自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
+**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **56** 项 agentic 自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 13 ｜ L3 · 31 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
 
 **RUA 轨：** [RUA 归档](#轨道-1--robot-use-agentsrua参考归档) · [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** — 完整的机制分级综述文章（12 节）：历史脉络、L1–L4 判据、系统解剖（软件改进机制 ⊕ 具身底座）、真伪验证、使能技术缺口、物理 L4/L5 结论，含两张图。
@@ -43,6 +43,8 @@
 ### 轨道 2 · 具身自我改进 (RSI)
 
 一张**人工审核、按能力分级**的具身自我改进工作地图。每一项都已核到一手出处（arXiv / 会议），并按一条单一、可判定、无灰带的判据归入 **L1–L4**。目标：让从业者一眼看清**一个系统的自我改进到底强在哪一级**，而不是被"self-evolving / RSI"这类自称干扰。
+
+**收录规则——改进的决定权必须在一个 agent 手里。** 改进者应当是一个在自己观测上闭环的 agent：它诊断、决定改什么、并产出这个改动（代码、工具、技能、记忆、prompt，或一个训练决策）。改动**只经由优化器落进权重**、没有任何 agent 决定*改什么*的（RL 自训练、在线微调、世界模型联合训练），**不在收录范围**——哪怕它看起来很像自我改进。这条规则把清单锚在 agentic 自我改进上（也正是仓库名的意思），排除纯 continual-learning 那条线。agent 决定、再把执行交给优化器的工作是收录的（见下方 FIND、ESI）。
 
 ### 两轨边界
 
@@ -190,7 +192,7 @@
 
 | 改进对象 \ 级别 | L1 | L2 | L3 | L4（下沿） |
 |---|---|---|---|---|
-| **Model & Policy** | — | Self-Improving EFM, RECAP, RoboCat, VLAW, MEDAL++, LiReN, Axiom-0 | SEES, RoboClaw, AdaRSI, Criticality-WM | — |
+| **Model & Policy** | — | Axiom-0, FIND, Compounding Physical RSI, ESI | SEES, RoboClaw, AdaRSI, Criticality-WM | — |
 | **Memory & Knowledge** | — | ABot-AgentOS, ME-Brain, SafeMem, BATON | — | — |
 | **Skills & Behaviors** | — | EmbodiSkill, Harness VLA | ASPIRE, RATs, RoboSkill, LRLL, Voyager, Skill-Space Shooting, Skill-RSI, HERO | — |
 | **Harness & System** | EmbodiedSkills | — | Zetta, SHAPER, RoboHarness, GaP, RoboFoundry, HarnessPAI, AdaHVLA, CaP-X, ETA, ENPIRE, AgenticRobotics, RegenHarness, EmbodiedRSI, RPG | — |
@@ -222,7 +224,7 @@
 
 ## L2 — 经验留存（改进持久，但可执行动作集合不变）
 
-> 系统"**知道得更多 / 调度得更准**"，但"**会做的动作集合不变**"。分两小类：**内容型**（改记忆/文本/声明式策略）与**权重型**（改权重但不新增可点名的新可执行动作）。
+> 系统"**知道得更多 / 调度得更准**"，但"**会做的动作集合不变**"。分两小类：**内容型**（改记忆/文本/声明式策略）与**权重型**（由 agent 决定改什么、优化器落进权重，且不新增可点名的新可执行动作）。没有 agent 参与的纯优化器回路，按上面的收录规则不收。
 
 ### 内容型 L2
 
@@ -234,14 +236,8 @@
 - **SafeMem: Safe Task Planning with Long-Term Graph Memory** · [arXiv:2609.08444](https://arxiv.org/abs/2609.08444) · `CoRL 2026` · `L2` `🤖real` — 增量语义图记忆 + LLM 风险预测触发保守重规划。
 - **BATON: Long-Horizon Manipulation via Agentic Subtask Exploration & Transition-aware Memory** · [arXiv:2608.16889](https://arxiv.org/abs/2608.16889) · `arXiv 2026` · `L2` `code-as-policy` `🤖real｜🧪sim` — 冻结 VLA，把可复用子任务解存入语言记忆；无参数更新。
 
-### 权重型 L2（改权重，但不新增可点名的新可执行动作）
+### 权重型 L2（agent 决定改什么，优化器落进权重，且不新增可执行动作）
 
-- **Self-Improving Embodied Foundation Models** · [arXiv:2509.15155](https://arxiv.org/abs/2509.15155) · `NeurIPS 2025` · `L2` `🤖real` `🔥weights` — 两阶段自产奖励（Steps-to-Go）+ 成功检测，机群自练并更新策略权重。
-- **π*0.6 (RECAP): a VLA That Learns From Experience** · [arXiv:2511.14759](https://arxiv.org/abs/2511.14759) · `arXiv 2025` · `L2` `🤖real` `🔥weights` — 优势条件化地从真实部署经验 + 人工纠正改 VLA 权重。
-- **RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation** · [arXiv:2306.11706](https://arxiv.org/abs/2306.11706) · `TMLR 2024` · `L2` `🤖real` `🔥weights` — 自产练习轨迹并入下一轮通才训练。
-- **VLAW: Iterative Co-Improvement of VLA Policy and World Model** · [arXiv:2602.12063](https://arxiv.org/abs/2602.12063) · `arXiv 2026` · `L2` `🤖real` `🔥weights` — 交替改进世界模型与策略（均权重级）。
-- **MEDAL++: Self-Improving Robots via End-to-End Autonomous Visuomotor RL** · [arXiv:2303.01488](https://arxiv.org/abs/2303.01488) · `CoRL 2023` · `L2` `🤖real` `🔥weights` — 学任务 + 重置行为，经权重级 RL 自主练习。
-- **LiReN: Lifelong Autonomous Improvement of Navigation Foundation Models in the Wild** · [OpenReview](https://openreview.net/forum?id=vBj5oC60Lk) · `CoRL 2024` · `L2` `🤖real` `🔥weights` `📂open` — 导航基模部署后从在线经验微调。
 - **Axiom-0: Hierarchical Self-Refinement for Vision-Language-Action Policies** · [arXiv:2610.14155](https://arxiv.org/abs/2610.14155) · `arXiv 2026` · `L2` `🤖real` `🔥weights` — VLM 内部表征精修（IVRR）+ 递归的 VLM-动作接口精修（VAIR），只是把已有策略用得更好，不新增可执行动作。RoboCasa365 62.32%。
 
 ---

@@ -15,7 +15,7 @@
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**22** core RUA works ｜ **6** neighboring-route boundary references  ·  **62** self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 at the lower bound)  ·  **5** RSI-auditing benchmarks  ·  **10** surveys  ·  2 software-domain references
+**22** core RUA works ｜ **6** neighboring-route boundary references  ·  **56** agentic self-improvement works (L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 13 ｜ L3 · 31 ｜ L4 · 1 + 2 at the lower bound)  ·  **5** RSI-auditing benchmarks  ·  **10** surveys  ·  2 software-domain references
 
 **RUA track:** [RUA archive](#track-1--robot-use-agents-rua-reference-archive) · [RUA notes](./notes/README.md) · [Benchmarks & results](./BENCHMARKS.md)  ·  **RSI track:** [Grading criterion](#track-2--rsi-grading-criterion-one-line-decision) · [L1–L4 list](#the-list) · [Index by target](#index-by-improvement-target-orthogonal-view) · [Per-paper table](./PAPERS.md) · [Classification](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** — a full mechanism-graded survey article (12 sections): history, the L1–L4 criterion, system anatomy (software mechanism ⊕ embodied substrates), verification, enabling-technology gaps, and the physical-L4/L5 conclusion, with both figures. A Chinese version is at [`SURVEY.zh-CN.md`](./SURVEY.zh-CN.md).
@@ -42,6 +42,8 @@ A frontier MLLM/VLM acts as the agent that drives a physical robot — writing e
 ### Track 2 · Embodied self-improvement (RSI)
 
 A human-reviewed, capability-graded map of systems that change themselves from their own interaction experience. Every entry is verified against a primary source (arXiv / conference) and placed into **L1–L4** by a single, decidable criterion. The goal is to see at a glance **how strong a system's self-improvement actually is**, rather than relying on self-described labels such as "self-evolving" or "RSI".
+
+**Scope rule — an agent must make the improvement decision.** The improver is an agent in a closed loop over its own observations: it diagnoses, decides what to change, and produces the change (code, tools, skills, memory, prompts, or a training decision). A change that lands only in weights through an optimizer — RL self-training, online fine-tuning, world-model co-training — with no agent deciding *what* to change is **out of scope**, however much it resembles self-improvement. This keeps the list on agentic self-improvement, which is what the repository is named for, and excludes the pure continual-learning line. An agent that decides and then hands execution to an optimizer does qualify (FIND and ESI below are the cases).
 
 ### Boundary between the tracks
 
@@ -189,7 +191,7 @@ Rows = improvement target, columns = capability level; cells list representative
 
 | Target \ Level | L1 | L2 | L3 | L4 (lower bound) |
 |---|---|---|---|---|
-| **Model & Policy** | — | Self-Improving EFM, RECAP, RoboCat, VLAW, MEDAL++, LiReN, Axiom-0 | SEES, RoboClaw, AdaRSI, Criticality-WM | — |
+| **Model & Policy** | — | Axiom-0, FIND, Compounding Physical RSI, ESI | SEES, RoboClaw, AdaRSI, Criticality-WM | — |
 | **Memory & Knowledge** | — | ABot-AgentOS, ME-Brain, SafeMem, BATON | — | — |
 | **Skills & Behaviors** | — | EmbodiSkill, Harness VLA | ASPIRE, RATs, RoboSkill, LRLL, Voyager, Skill-Space Shooting, Skill-RSI, HERO | — |
 | **Harness & System** | EmbodiedSkills | — | Zetta, SHAPER, RoboHarness, GaP, RoboFoundry, HarnessPAI, AdaHVLA, CaP-X, ETA, ENPIRE, AgenticRobotics, RegenHarness, EmbodiedRSI, RPG | — |
@@ -223,7 +225,7 @@ Rows = improvement target, columns = capability level; cells list representative
 
 ## L2 — Retained experience (persistent, but the executable action set is unchanged)
 
-> The system "knows more / schedules better", but "the set of actions it can perform is unchanged". Two sub-kinds: **content-type** (changes memory / text / declarative policy) and **weight-type** (changes weights but adds no nameable new executable action).
+> The system "knows more / schedules better", but "the set of actions it can perform is unchanged". Two sub-kinds: **content-type** (changes memory / text / declarative policy) and **weight-type** (an agent decides the change and an optimizer lands it in weights, adding no nameable new executable action). Weight-type work with no agent in the loop is out of scope under the scope rule above.
 
 ### Content-type L2
 
@@ -237,14 +239,8 @@ Rows = improvement target, columns = capability level; cells list representative
 - **SimplEvo: Review the Episodes, Refine the Lessons — Simple Memory Evolution for Embodied Agents** · [arXiv:2611.11509](https://arxiv.org/abs/2611.11509) · `arXiv 2026` · `L2` `🧪sim` — the MLLM controls the robot directly and keeps only self-written text memories (one task memory from a single demo + a working memory refined after each training episode, both frozen at test). Lifts GPT-6-Astra on EBench 46.7%→81.7% and reports 69.63% SR on RoboDojo — a strong baseline for how much of harness gains comes from the base model.
 - **SERA: From VLM Planners to Robotic Agents — Self-Evolving Harnesses for History-Dependent Manipulation** · [arXiv:2610.29560](https://arxiv.org/abs/2610.29560) · `arXiv 2026` · `L2` `🧪sim` `🧊frozen` — a VLM planner with an editable harness over a fixed VLA executor; rollouts propose and select harness revisions. RoboMME 44.38%→51.38%.
 
-### Weight-type L2 (changes weights, but adds no nameable new executable action)
+### Weight-type L2 (an agent decides the change; an optimizer lands it in the weights, and no new executable action appears)
 
-- **Self-Improving Embodied Foundation Models** · [arXiv:2509.15155](https://arxiv.org/abs/2509.15155) · `NeurIPS 2025` · `L2` `🤖real` `🔥weights` — a two-stage recipe derives rewards (Steps-to-Go) and success detection; robot fleets practice autonomously and update policy weights.
-- **π*0.6 (RECAP): a VLA That Learns From Experience** · [arXiv:2511.14759](https://arxiv.org/abs/2511.14759) · `arXiv 2025` · `L2` `🤖real` `🔥weights` — advantage-conditioned learning from real deployment experience plus corrections, updating VLA weights.
-- **RoboCat: A Self-Improving Generalist Agent for Robotic Manipulation** · [arXiv:2306.11706](https://arxiv.org/abs/2306.11706) · `TMLR 2024` · `L2` `🤖real` `🔥weights` — generates self-practice trajectories folded into the next round of generalist training.
-- **VLAW: Iterative Co-Improvement of VLA Policy and World Model** · [arXiv:2602.12063](https://arxiv.org/abs/2602.12063) · `arXiv 2026` · `L2` `🤖real` `🔥weights` — alternates improving the world model and the policy (both at the weight level).
-- **MEDAL++: Self-Improving Robots via End-to-End Autonomous Visuomotor RL** · [arXiv:2303.01488](https://arxiv.org/abs/2303.01488) · `CoRL 2023` · `L2` `🤖real` `🔥weights` — learns task and reset behaviors to practice autonomously via weight-level RL.
-- **LiReN: Lifelong Autonomous Improvement of Navigation Foundation Models in the Wild** · [OpenReview](https://openreview.net/forum?id=vBj5oC60Lk) · `CoRL 2024` · `L2` `🤖real` `🔥weights` `📂open` — a navigation foundation model fine-tunes from online experience after deployment.
 - **Axiom-0: Hierarchical Self-Refinement for Vision-Language-Action Policies** · [arXiv:2610.14155](https://arxiv.org/abs/2610.14155) · `arXiv 2026` · `L2` `🤖real` `🔥weights` — intra-VLM representation refinement (IVRR) + recursive VLM-action interface refinement (VAIR) sharpen an existing policy; no new nameable executable action. RoboCasa365 62.32%.
 - **FIND: Find Something You Can't Do — Agentic Real-World RL for Self-Improving VLA Models** · [arXiv:2609.32069](https://arxiv.org/abs/2609.32069) · `arXiv 2026` · `L2` `🤖real` `🔥weights` — a VLM agent picks feasible, low-success tasks from a predefined library based on the current scene, judges outcomes from before/after views, and trains a residual RL policy on a frozen π0.5. Real robot, 8 tasks: 55%→71.9%; 456 autonomous episodes in 6 h with 30 scene-recovery interventions.
 - **Compounding Physical RSI: Turning Execution Failure into Inherited Capability** · [arXiv:2611.06654](https://arxiv.org/abs/2611.06654) · `arXiv 2026` · `L2` `🧪sim` `🔥weights` — traces failures to the breaking stage, refines the policy with behavior-regularized offline RL, then interpolates between old and new weights to avoid forgetting. Self-described RSI, but improves existing tasks via weights. RoboDojo-Sim 42 tasks: score 26.15, ~20% SR.

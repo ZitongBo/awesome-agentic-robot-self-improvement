@@ -27,12 +27,6 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 | ME-Brain-1.0 | 2609.24271 | **L2** | none (hierarchical memory + skill abstraction) | episode-level | no | ✅ verified |
 | SafeMem | 2609.08444 | **L2** | none (long-term semantic graph + risk prediction) | risk threshold | no | ✅ verified |
 | BATON | 2608.16889 | **L2** | none (reusable subtask solutions in language memory) | invocation check | no | ✅ verified |
-| VLAW | 2602.12063 | **L2** | none (policy ↔ world-model co-improvement, weight-level) | real rollout | yes | ✅ verified |
-| Self-Improving EFM | 2509.15155 | **L2** | none (self-derived reward + success detection; weight-level) | self-reward | yes | ✅ verified |
-| RECAP (π*0.6) | 2511.14759 | **L2** | none (advantage-conditioned, updates VLA weights) | sparse reward + corrections | yes | ✅ verified |
-| RoboCat | 2306.11706 | **L2** | none (self-practice folded into next training round) | self-generated data | yes | ✅ verified |
-| MEDAL++ | 2303.01488 | **L2** | none (task + reset behavior, weight-level RL) | autonomous practice | yes | ✅ verified |
-| LiReN | OpenReview'24 | **L2** | none (navigation model online fine-tuning) | online RL | yes | ✅ verified |
 | ASPIRE | 2607.00272 | **L3** | yes: new code-as-policy skills (e.g., Multi-Angle Approach) | held-out seeds | no | ✅ full |
 | SHAPER | 2608.11350 | **L3** | yes: train-free evolution of new reusable skills | target-env rollout | no | ✅ verified |
 | Zetta | 2608.16590 | **L3** (with L2) | yes: GraspGen re-grasp / CAP placement / impedance control | **held-out two-stage** | no | ✅ full |
@@ -63,7 +57,7 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 ## Notes on the levels
 
 - **L1 (~9 works):** closed-loop correction / inference-time self-correction; resets to zero. Note that Intrinsic Robot Rewarding, AgentChord, CycleVLA, and EmbodiedSkills look sophisticated but do not persist improvement into a new action across episodes → L1.
-- **L2 (~13 works):** persistent improvement without a new executable action. Split into **content-type** (changes memory / text skills / declarative policy) and **weight-type** (changes weights but adds no nameable new executable action; tagged `weights`).
+- **L2 (13 works):** persistent improvement without a new executable action. Split into **content-type** (changes memory / text skills / declarative policy) and **weight-type** (an agent decides the change, an optimizer lands it in weights; tagged `weights`). Works whose improvement is only an optimizer, with no agent deciding what to change, are out of scope and not listed.
 - **L3 (~17 works):** adds at least one previously infeasible executable unit (new skill / grasp synthesis / graph / predicate / harness program).
 - **L3→L4 nascent (5 works):** self-described as "toward RSI" but with no evidence of recursively improving the improvement mechanism itself.
 - **L4:** **PhysEvo** touches the physical lower bound (meta-agent improves/reuses its own diagnostic tools) but keeps a fixed meta-loop skeleton → weakest instance; Hyperagents is closest to full L4 but simulated; the Darwin Gödel Machine is a software-domain instance.

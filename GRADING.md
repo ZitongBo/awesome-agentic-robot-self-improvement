@@ -75,8 +75,10 @@ Uses vision / tool errors / execution feedback to change the current prompt/plan
 
 ### L2 — Retained experience (persistent, executable action set unchanged)
 Improvement persists across episodes but adds no previously infeasible executable action — it changes memory content, text rules, routing, monitoring-only critics, re-ordering of existing primitives, or parameters/weights. Two sub-kinds:
-- **content-type** (memory / text skill / declarative policy): Harness VLA, EmbodiSkill, ABot-AgentOS, ME-Brain, SafeMem, BATON;
-- **weight-type** (changes policy/world-model weights but adds no nameable new executable action): Self-Improving EFM, RECAP, RoboCat, VLAW, MEDAL++, LiReN. These are tagged `weights`, but remain L2 because no new executable unit appears.
+- **content-type** (memory / text skill / declarative policy): Harness VLA, EmbodiSkill, ABot-AgentOS, ABot-Claw, ME-Brain, SafeMem, BATON, SimplEvo, SERA;
+- **weight-type** (an agent decides the change, an optimizer lands it in weights, and no nameable new executable action appears): Axiom-0, FIND, Compounding Physical RSI, ESI. These are tagged `weights` but remain L2 because no new executable unit appears.
+
+> Scope rule: a work whose improvement is *only* an optimizer — RL self-training, online fine-tuning, world-model co-training — with no agent deciding what to change (MEDAL++, RECAP, RoboCat, VLAW, Self-Improving EFM, LiReN were the cases) sits outside this list. The importer must be an agent; the optimizer may sit underneath it.
 
 > Boundary note: **ABot-AgentOS** is the most L3-like L2 — it has autonomous diagnosis and held-out gated promotion (strong secondary tags). But by the single criterion it changes a content pipeline and adds no executable action, so it is **L2**. This shows "has a gate" and "who diagnoses" are correctly demoted to secondary tags.
 
@@ -116,7 +118,7 @@ Q3 Does it change the diagnosis/validation/promotion mechanism itself? ── ye
 
 This list's axis cuts one level deeper: among persistent self-improvers, it asks whether the executable action set expands (L2 if not, L3 if so), and reserves L4 for recursively improving the mechanism itself.
 
-- **Most common grading difference — weight-type self-improvement.** Weight-type self-improvement (Self-Improving EFM, RECAP, RoboCat, SEES, VLAW) and new-skill-type self-improvement (ASPIRE, RATs, RoboSkill, LRLL) are often placed together at the "Self-Improving" level by the target-based list. Here, the former stays L2 (no new executable unit; tagged `weights`) and the latter rises to L3 (a new executable unit).
+- **Most common grading difference — weight-type self-improvement.** Weight-type self-improvement with an agent in the loop (Axiom-0, FIND, ESI, SEES) and new-skill-type self-improvement (ASPIRE, RATs, RoboSkill, LRLL) are often placed together at the "Self-Improving" level by the target-based list. Here, the former stays L2 (no new executable unit; tagged `weights`) and the latter rises to L3 (a new executable unit). Pure optimizer loops — no agent deciding the change — are not on this list at all.
 - **A stricter L4 bar.** Works that the target-based list groups as recursive are split here into "expands the system (L3)" versus "changes the improvement mechanism itself (L4)." On this bar, ASPIRE is L3; ENPIRE/AgenticRobotics are L3→L4 nascent; Hyperagents (editable meta-agent) is closest to L4 but simulated; PhysEvo touches the physical L4 lower bound.
 - **Agreement.** Both treat benchmarks and surveys separately, prefer mechanism evidence and reproducibility, and conclude there is no mature open-ended physical-AI RSI (L4) yet.
 
