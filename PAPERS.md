@@ -32,7 +32,7 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 | Axiom-0 · [note](notes/rsi/axiom-0.md) | 2610.14155 | **L2** | none (representation + interface refinement) | — | yes | ✅ verified |
 | FIND · [note](notes/rsi/find.md) | 2609.32069 | **L2** | none (residual RL on existing tasks) | before/after-view outcome judging | yes | ✅ verified |
 | Compounding Physical RSI · [note](notes/rsi/compounding-rsi.md) | 2611.06654 | **L2** | none (failure-segment offline RL + interpolation) | offline RL, behavior regularized | yes | ✅ verified |
-| ESI · [note](notes/rsi/esi.md) | 2611.18176 | **L2** (near L3) | none (joint prompt / interface / weight refinement) | — | yes | ✅ verified |
+| ESI · [note](notes/rsi/esi.md) | 2611.18176 | **L2** (near L3) | none (joint prompt / interface / weight refinement) | — | yes | ✅ full |
 | ASPIRE · [note](notes/rsi/aspire.md) | 2607.00272 | **L3** | yes: new code-as-policy skills (e.g., Multi-Angle Approach) | held-out seeds | no | ✅ full |
 | SHAPER · [note](notes/rsi/shaper.md) | 2608.11350 | **L3** | yes: train-free evolution of new reusable skills | target-env rollout | no | ✅ verified |
 | Zetta · [note](notes/rsi/zetta.md) | 2608.16590 | **L3** (with L2) | yes: GraspGen re-grasp / CAP placement / impedance control | **held-out two-stage** | no | ✅ full |
@@ -50,13 +50,13 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 | LRLL · [note](notes/rsi/lrll.md) | 2406.18746 | **L3** | yes: distills reusable policies/skills (no gradients) | experience distillation | no | ✅ verified |
 | Voyager · [note](notes/rsi/voyager.md) | 2305.16291 | **L3** | yes: ever-growing executable code skill library | self-verification | no | ✅ verified |
 | Skill-Space Shooting · [note](notes/rsi/skill-space-shooting.md) | 2609.38178 | **L3** | yes: reusable corrective short skills → training signal | shared across tasks | no | ✅ verified |
-| AdaRSI · [note](notes/rsi/adarsi.md) | 2610.20474 | **L3** (on-demand weights) | yes: new executable sub-steps (unseen composite 4.6→13.8%) | attribution + paired check | partial | ✅ verified |
-| Skill-RSI · [note](notes/rsi/skill-rsi.md) | 2610.25114 | **L3** | yes: frozen portable skill (compile product) | exam on layouts drawn after freezing | no | ✅ verified |
+| AdaRSI · [note](notes/rsi/adarsi.md) | 2610.20474 | **L3** (on-demand weights) | yes: new executable sub-steps (unseen composite 4.6→13.8%) | attribution + paired check | partial | ✅ full |
+| Skill-RSI · [note](notes/rsi/skill-rsi.md) | 2610.25114 | **L3** | yes: frozen portable skill (compile product) | exam on layouts drawn after freezing | no | ✅ full |
 | HERO · [note](notes/rsi/hero.md) | 2607.26809 | **L3** | yes: new closed-loop visuomotor policies from recurring interactions | autonomously bootstrapped | — | ✅ verified |
 | Criticality World Model · [note](notes/rsi/criticality-wm.md) | 2607.28251 | **L3** (weight-leaning) | yes/boundary: specialist policies from risk-guided collection | risk-score curriculum | yes | ✅ verified |
 | PyRUA-REAL · [note](notes/rsi/pyrua-real.md) | 2611.06768 | **L3** | yes: agent-free programs + cross-task skill library | real-world trials (seeds differ from baselines) | no | ✅ verified |
-| ReSkill · [note](notes/rsi/reskill.md) | 2611.10510 | **L3** | yes: revised stages / handoffs / failing skills in a task graph | full-task paired comparison | no | ✅ verified |
-| TinyAstral · [note](notes/rsi/tinyastral.md) | 2610.41216 | **L3** | yes: evolved harness distilled into a 4B student | paired statistical test per edit | no | ✅ verified |
+| ReSkill · [note](notes/rsi/reskill.md) | 2611.10510 | **L3** | yes: revised stages / handoffs / failing skills in a task graph | full-task paired comparison | no | ✅ full |
+| TinyAstral · [note](notes/rsi/tinyastral.md) | 2610.41216 | **L3** | yes: evolved harness distilled into a 4B student | paired statistical test per edit | no | ✅ full |
 | EmbodiedEvo · [note](notes/rsi/embodiedevo.md) | 2610.18867 | **L3** | yes: reusable code skills + diagnostic lessons | one playground scene per task | no | ✅ verified |
 | ENPIRE · [note](notes/rsi/enpire.md) | 2606.19980 | **L3→L4 nascent** | yes: evolves training infra + algorithm code | physical feedback loop | yes | ✅ verified |
 | AgenticRobotics · [note](notes/rsi/agentic-robotics.md) | 2608.07555 | **L3→L4 nascent** | yes: evidence-gated train-eval-improve transactions | evidence-gated promotion | — | ✅ verified |
@@ -66,7 +66,7 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 | EmbodiRSI · [note](notes/rsi/embodirsi.md) | 2609.38905 | **L3→L4 nascent** | yes: corrective trajectories + adaptive data collection | 10 vs 200 real trajectories | — | ✅ verified |
 | **PhysEvo** · [note](notes/rsi/physevo.md) | 2610.08995 | **L3 + first physical L4 lower bound** | yes: joint-level control / observation tools / reusable skills; **meta-agent improves & reuses its own diagnostic tools** | in-dev Revise→Test→Select + held-out layout | no | ✅ full |
 | RPSI-Nav · [note](notes/rsi/rpsi-nav.md) | 2611.23774 | **L4** | yes: navigation program **and** the improvement rules that revise it | improver-vs-improver control (+2.5 SR) | no | ✅ full |
-| RoboACE · [note](notes/rsi/roboace.md) | 2611.13034 | **L4 (lower bound)** | yes: the practice-selection procedure itself is revised | evolved then frozen, deployed | no | ✅ verified |
+| RoboACE · [note](notes/rsi/roboace.md) | 2611.13034 | **L4 (lower bound)** | yes: the practice-selection procedure itself is revised | evolved then frozen, deployed | no | ✅ full |
 | Hyperagents · [note](notes/rsi/hyperagents.md) | 2603.19461 | **L4 (sim/software)** | yes: editable meta-agent evolves the modification mechanism; robotics evidence is simulated reward design | across-run accumulation | — | ✅ verified |
 | Darwin Gödel Machine · [note](notes/rsi/darwin-godel-machine.md) | 2505.22954 | **L4 (software, non-embodied)** | yes: self-rewrites code + improves its code-rewriting ability | coding-benchmark empirical | — | ✅ verified |
 
