@@ -15,7 +15,7 @@
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **56** 项 agentic 自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 13 ｜ L3 · 31 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
+**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **56** 项 agentic 自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 16 ｜ L3 · 28 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
 
 **RUA 轨：** [RUA 归档](#轨道-1--robot-use-agentsrua参考归档) · [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)**（待撰写）— 完整的机制分级综述文章（12 节）：历史脉络、L1–L4 判据、系统解剖（软件改进机制 ⊕ 具身底座）、真伪验证、使能技术缺口、物理 L4/L5 结论，含两张图。
@@ -192,7 +192,7 @@
 
 | 改进对象 \ 级别 | L1 | L2 | L3 | L4（下沿） |
 |---|---|---|---|---|
-| **Model & Policy** | — | Axiom-0, FIND, Compounding Physical RSI, ESI | SEES, RoboClaw, AdaRSI, Criticality-WM | — |
+| **Model & Policy** | — | Axiom-0, FIND, Compounding Physical RSI, ESI, SEES, RoboClaw, Criticality-WM | AdaRSI | — |
 | **Memory & Knowledge** | — | ABot-AgentOS, ME-Brain, SafeMem, BATON | — | — |
 | **Skills & Behaviors** | — | EmbodiSkill, Harness VLA | ASPIRE, RATs, RoboSkill, LRLL, Voyager, Skill-Space Shooting, Skill-RSI, HERO | — |
 | **Harness & System** | EmbodiedSkills | — | Zetta, SHAPER, RoboHarness, GaP, RoboFoundry, HarnessPAI, AdaHVLA, CaP-X, ETA, ENPIRE, AgenticRobotics, RegenHarness, EmbodiedRSI, RPG | — |
@@ -244,6 +244,9 @@
 - **FIND: Find Something You Can't Do — Agentic Real-World RL for Self-Improving VLA Models** · [arXiv:2609.32069](https://arxiv.org/abs/2609.32069) · `arXiv 2026` · `L2` `🤖real` `🔥weights` — VLM agent 按场景从预定义任务库里挑"可行但成功率低"的任务，用前后视图判成败，在冻结 π0.5 上训残差 RL。真机 8 任务 55%→71.9%；6 小时 456 个自主 episode、仅 30 次人工恢复 · [📄 笔记](./notes/rsi/find.md)
 - **Compounding Physical RSI: Turning Execution Failure into Inherited Capability** · [arXiv:2611.06654](https://arxiv.org/abs/2611.06654) · `arXiv 2026` · `L2` `🧪sim` `🔥weights` — 把失败追到"哪一段崩的"，用行为正则离线 RL 局部精修，再在新旧权重间插值防遗忘。自称 RSI，实际是改进已有任务。RoboDojo-Sim 42 任务 score 26.15、约 20% SR · [📄 笔记](./notes/rsi/compounding-rsi.md)
 - **ESI: An Embodied Self-Improvement Flywheel for LLM-VLA Agents** · [arXiv:2611.18176](https://arxiv.org/abs/2611.18176) · `arXiv 2026` · `L2`（贴近 L3 边界）`🧪sim` `🔥weights` — prompt、共享技能接口、VLA 参数三处一起精修，LLM 的纠正同时当"恢复"和"交接"的监督。RoboDojo 10 任务 score 62.03、49.41% SR · [📄 笔记](./notes/rsi/esi.md)
+- **SEES: Self-Evolving Embodied System via Failure-Guided VLA Policy Adaptation** · [arXiv:2609.32698](https://arxiv.org/abs/2609.32698) · `arXiv 2026` · `L3`（偏权重）`🧪sim` `🔥weights` — 对重复失败的原子技能在仿真重建→在线 RL 更新共享 VLA adapter。 · [📄 笔记](notes/rsi/sees.md)
+- **RoboClaw: Agentic Framework for Scalable Long-Horizon Robotic Tasks** · [arXiv:2603.11558](https://arxiv.org/abs/2603.11558) · `arXiv 2026` · `L3`（偏权重）`🤖real` `📂open` — 正逆配对自重置采集 + 真机上迭代策略精炼。 · [📄 笔记](notes/rsi/roboclaw.md)
+- **Policy-Level RSI with a Criticality World Model** · [arXiv:2607.28251](https://arxiv.org/abs/2607.28251) · `arXiv 2026` · `L3`（偏权重）`🤖real｜🧪sim` `🔥weights` — 用执行结果训临界性世界模型，其风险分指导场景采集→重训专精策略；五个具身域失败率降 59–67%（移动/操作）与 8–25%（VLA）。 · [📄 笔记](notes/rsi/criticality-wm.md)
 
 ---
 
@@ -264,8 +267,6 @@
 - **AdaHVLA: Adaptive Harnesses for Long-Horizon VLA Execution** · [arXiv:2609.29204](https://arxiv.org/abs/2609.29204) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` `🧊frozen` — 多 agent 做**代码级 harness 修订**，保留 hypothesis-revision-effect 图。 · [📄 笔记](notes/rsi/adahvla.md)
 - **ETA / OpenETA: A New Agentic Paradigm for Embodied Tasks** · [arXiv:2608.03924](https://arxiv.org/abs/2608.03924) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` `📂open` — Planner-Interface-World 环把交互转成**可复用技能/经验**。 · [📄 笔记](notes/rsi/eta.md)
 - **Skill-Space Shooting for Autonomous Robot Policy Improvement** · [arXiv:2609.38178](https://arxiv.org/abs/2609.38178) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` — 把纠正动作探索为**可复用短技能**并转成策略训练信号，跨任务共享。 · [📄 笔记](notes/rsi/skill-space-shooting.md)
-- **SEES: Self-Evolving Embodied System via Failure-Guided VLA Policy Adaptation** · [arXiv:2609.32698](https://arxiv.org/abs/2609.32698) · `arXiv 2026` · `L3`（偏权重）`🧪sim` `🔥weights` — 对重复失败的原子技能在仿真重建→在线 RL 更新共享 VLA adapter。 · [📄 笔记](notes/rsi/sees.md)
-- **RoboClaw: Agentic Framework for Scalable Long-Horizon Robotic Tasks** · [arXiv:2603.11558](https://arxiv.org/abs/2603.11558) · `arXiv 2026` · `L3`（偏权重）`🤖real` `📂open` — 正逆配对自重置采集 + 真机上迭代策略精炼。 · [📄 笔记](notes/rsi/roboclaw.md)
 - **LRLL: Lifelong Robot Library Learning** · [arXiv:2406.18746](https://arxiv.org/abs/2406.18746) · `ICRA 2024` · `L3` `🤖real` `code-as-policy` — 提任务→存经验→蒸馏成**可复用策略/技能**（无梯度；经 LLM 编码生成新技能）。 · [📄 笔记](notes/rsi/lrll.md)
 - **Voyager: An Open-Ended Embodied Agent with LLMs**（Minecraft）· [arXiv:2305.16291](https://arxiv.org/abs/2305.16291) · `TMLR 2024` · `L3` `🧪sim` `code-as-policy` `📂open` — 自动课程 + 不断增长的可执行代码技能库 + 迭代自我验证（具身数字世界的奠基工作）。 · [📄 笔记](notes/rsi/voyager.md)
 - **AdaRSI: On-Demand Recursive Self-Improvement for Embodied Agents** · [arXiv:2610.20474](https://arxiv.org/abs/2610.20474) · `arXiv 2026` · `L3`（按需动权重）`🤖real` `🔥partial weights` — coding agent 先改技能/harness，再把持久失败归因为"怎么调"还是"能不能做"，只微调仍不可靠的子步骤；在 RoboCasa365 上新增可执行子步骤（未见组合任务 4.6%→13.8%），只用全量微调 28% 的 GPU 时间。 · [📄 笔记](notes/rsi/adarsi.md)
@@ -275,7 +276,6 @@
 - **ReSkill: Selective Self-Improvement for Robot Manipulation** · [arXiv:2611.10510](https://arxiv.org/abs/2611.10510) · `arXiv 2026` · `L3` `🤖real` `code-as-policy` — 建物体中心任务图、定位失败节点，只改那一段（阶段组织/交接/恢复），改动须过全任务配对比较。RoboDojo 10 任务 30.0%→86.2%（开发集）；真机 62/80 · [📄 笔记](./notes/rsi/reskill.md)
 - **TinyAstral: Transferring Self-Evolving Harnesses to Tiny Generalist Manipulation Agents** · [arXiv:2610.41216](https://arxiv.org/abs/2610.41216) · `arXiv 2026` · `L3` `🧪sim` — 前沿 LLM 改冻结教师的 harness，每次编辑过配对统计检验；收敛后蒸馏进 4B 学生。RoboTwin 33.4%→63.6%，学生 62.8% · [📄 笔记](./notes/rsi/tinyastral.md)
 - **EmbodiedEvo: Self-Evolving Coding Agent for Physical Intelligence** · [arXiv:2610.18867](https://arxiv.org/abs/2610.18867) · `arXiv 2026` · `L3` `🧪sim` `code-as-policy` `📂open` — 每个任务在单个 playground 场景上把物理反馈蒸馏成可复用代码技能与诊断经验，随后冻结去未见场景。低层抓取可调 π0.5 · [📄 笔记](./notes/rsi/embodiedevo.md)
-- **Policy-Level RSI with a Criticality World Model** · [arXiv:2607.28251](https://arxiv.org/abs/2607.28251) · `arXiv 2026` · `L3`（偏权重）`🤖real｜🧪sim` `🔥weights` — 用执行结果训临界性世界模型，其风险分指导场景采集→重训专精策略；五个具身域失败率降 59–67%（移动/操作）与 8–25%（VLA）。 · [📄 笔记](notes/rsi/criticality-wm.md)
 
 ---
 

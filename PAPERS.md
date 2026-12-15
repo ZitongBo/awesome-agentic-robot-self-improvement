@@ -42,18 +42,18 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 | RATs (Playful Agentic) · [note](notes/rsi/rats.md) | 2606.19419 | **L3** | yes: distills play into a persistent skill library | execution diagnosis | no | ✅ verified |
 | RoboSkill · [note](notes/rsi/roboskill.md) | 2609.37810 | **L3** | yes: Explore-Execute-Evolve evolves the skill library | execution records | no | ✅ verified |
 | CaP-X / CaP-Agent0 · [note](notes/rsi/cap-x.md) | 2603.22435 | **L3** (CaP-RL variant updates weights) | yes: CaP-Agent0 synthesizes new skills | execution feedback / RL | ⚠️ partial (CaP-RL) | ✅ verified |
-| SEES · [note](notes/rsi/sees.md) | 2609.32698 | **L3** (weight-leaning) | yes/boundary: shared VLA adapters updated via online RL | task-specific success criteria | yes | ✅ verified |
+| SEES · [note](notes/rsi/sees.md) | 2609.32698 | **L2** (weight-type) | none: atomic skills already in the library; only their reliability improves | task-specific success criteria | yes | ✅ verified |
 | HarnessPAI · [note](notes/rsi/harnesspai.md) | 2609.29166 | **L3** | yes: revises executable task program; retains repair knowledge | cross-rollout retention | no | ✅ verified |
 | AdaHVLA · [note](notes/rsi/adahvla.md) | 2609.29204 | **L3** | yes: code-level harness revision | behavioral assessment | no | ✅ verified |
 | ETA / OpenETA · [note](notes/rsi/eta.md) | 2608.03924 | **L3** | yes: Planner-Interface-World turns interactions into reusable skills | outcome verification | no | ✅ verified |
-| RoboClaw · [note](notes/rsi/roboclaw.md) | 2603.11558 | **L3** (weight-leaning) | yes/boundary: iterative policy refinement on real robots | real on-policy | yes | ✅ verified |
+| RoboClaw · [note](notes/rsi/roboclaw.md) | 2603.11558 | **L2** (weight-type) | none: hand-designed EAP recovery actions + policy refinement | real on-policy | yes | ✅ verified |
 | LRLL · [note](notes/rsi/lrll.md) | 2406.18746 | **L3** | yes: distills reusable policies/skills (no gradients) | experience distillation | no | ✅ verified |
 | Voyager · [note](notes/rsi/voyager.md) | 2305.16291 | **L3** | yes: ever-growing executable code skill library | self-verification | no | ✅ verified |
 | Skill-Space Shooting · [note](notes/rsi/skill-space-shooting.md) | 2609.38178 | **L3** | yes: reusable corrective short skills → training signal | shared across tasks | no | ✅ verified |
 | AdaRSI · [note](notes/rsi/adarsi.md) | 2610.20474 | **L3** (on-demand weights) | yes: new executable sub-steps (unseen composite 4.6→13.8%) | attribution + paired check | partial | ✅ full |
 | Skill-RSI · [note](notes/rsi/skill-rsi.md) | 2610.25114 | **L3** | yes: frozen portable skill (compile product) | exam on layouts drawn after freezing | no | ✅ full |
 | HERO · [note](notes/rsi/hero.md) | 2607.26809 | **L3** | yes: new closed-loop visuomotor policies from recurring interactions | autonomously bootstrapped | — | ✅ verified |
-| Criticality World Model · [note](notes/rsi/criticality-wm.md) | 2607.28251 | **L3** (weight-leaning) | yes/boundary: specialist policies from risk-guided collection | risk-score curriculum | yes | ✅ verified |
+| Criticality World Model · [note](notes/rsi/criticality-wm.md) | 2607.28251 | **L2** (weight-type) | none: specialist policies + inference-time risk gate | risk-score curriculum | yes | ✅ verified |
 | PyRUA-REAL · [note](notes/rsi/pyrua-real.md) | 2611.06768 | **L3** | yes: agent-free programs + cross-task skill library | real-world trials (seeds differ from baselines) | no | ✅ verified |
 | ReSkill · [note](notes/rsi/reskill.md) | 2611.10510 | **L3** | yes: revised stages / handoffs / failing skills in a task graph | full-task paired comparison | no | ✅ full |
 | TinyAstral · [note](notes/rsi/tinyastral.md) | 2610.41216 | **L3** | yes: evolved harness distilled into a 4B student | paired statistical test per edit | no | ✅ full |
@@ -75,8 +75,8 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 ## Notes on the levels
 
 - **L1 (~9 works):** closed-loop correction / inference-time self-correction; resets to zero. Note that Intrinsic Robot Rewarding, AgentChord, CycleVLA, and EmbodiedSkills look sophisticated but do not persist improvement into a new action across episodes → L1.
-- **L2 (13 works):** persistent improvement without a new executable action. Split into **content-type** (changes memory / text skills / declarative policy) and **weight-type** (an agent decides the change, an optimizer lands it in weights; tagged `weights`). Works whose improvement is only an optimizer, with no agent deciding what to change, are out of scope and not listed.
-- **L3 (25 works):** adds at least one previously infeasible executable unit (new skill / grasp synthesis / graph / predicate / harness program).
+- **L2 (16 works):** persistent improvement without a new executable action. Split into **content-type** (changes memory / text skills / declarative policy; 9) and **weight-type** (an agent decides the change, an optimizer lands it in weights; tagged `weights`; 7 — Axiom-0, FIND, Compounding Physical RSI, ESI, SEES, RoboClaw, Criticality World Model). SEES / RoboClaw / Criticality were re-graded from L3 to weight-type L2 in the full-text pass of 2026-12-15: each improves the reliability of existing atomic skills/policies without adding a nameable executable unit. Works whose improvement is only an optimizer, with no agent deciding what to change, are out of scope and not listed.
+- **L3 (22 works):** adds at least one previously infeasible executable unit (new skill / grasp synthesis / graph / predicate / harness program).
 - **L3→L4 nascent (6 works):** self-described as "toward RSI" but with no evidence of recursively improving the improvement mechanism itself.
 - **L4:** **PhysEvo** touches the physical lower bound (meta-agent improves/reuses its own diagnostic tools) but keeps a fixed meta-loop skeleton → weakest instance; Hyperagents is closest to full L4 but simulated; the Darwin Gödel Machine is a software-domain instance.
 

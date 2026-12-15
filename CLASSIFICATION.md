@@ -39,30 +39,30 @@ All share the same mechanism class: feedback (vision / tool error / predicted fa
 ## L2 — retained experience (persistent, but the executable action set is unchanged)
 
 **Content-type (changes memory / text / declarative policy):** Harness VLA · EmbodiSkill · ABot-AgentOS · ABot-Claw · ME-Brain-1.0 · SafeMem · BATON · SimplEvo · SERA.
-**Weight-type (an agent decides the change, an optimizer lands it in weights, no nameable new executable action):** Axiom-0 · FIND · Compounding Physical RSI · ESI.
+**Weight-type (an agent decides the change, an optimizer lands it in weights, no nameable new executable action):** Axiom-0 · FIND · Compounding Physical RSI · ESI · SEES · RoboClaw · Criticality World Model.
 
-— **13 works.** Each improves *how existing capability is used* (memory, routing, text rules, scheduling) or makes existing tasks more reliable via weight updates, without adding a nameable new executable action.
+— **16 works.** Each improves *how existing capability is used* (memory, routing, text rules, scheduling) or makes existing tasks more reliable via weight updates, without adding a nameable new executable action.
 
 - **ABot-AgentOS** is the key **boundary case**: real, persistent, failure-driven, *held-out gated* — yet it edits a **declarative JSON-DSL** interpreted by a **fixed executor** and *explicitly does not execute generated code*. Strict validation is a secondary tag; mechanism (no new executable unit) keeps it L2.
-- The four weight-type works touch weights (`⚙️`), which is a **secondary tag** — they improve known tasks, not the capability set, so they stay L2 rather than being pulled up. Pure optimizer loops with no agent deciding the change (MEDAL++, RECAP, RoboCat, VLAW, Self-Improving EFM, LiReN) are outside this list's scope and were removed.
+- The seven weight-type works touch weights (`⚙️`), which is a **secondary tag** — they improve known tasks, not the capability set, so they stay L2 rather than being pulled up. Pure optimizer loops with no agent deciding the change (MEDAL++, RECAP, RoboCat, VLAW, Self-Improving EFM, LiReN) are outside this list's scope and were removed.
 
 ## L3 — agent-driven capability expansion (a new, previously-infeasible executable action)
 
-ASPIRE · Zetta · SHAPER · RoboHarness · GaP · RoboFoundry · RATs · RoboSkill · CaP-X · HarnessPAI · AdaHVLA · ETA · Skill-Space Shooting · SEES · RoboClaw · LRLL · Voyager — **17 works.**
+ASPIRE · Zetta · SHAPER · RoboHarness · GaP · RoboFoundry · RATs · RoboSkill · CaP-X · HarnessPAI · AdaHVLA · ETA · Skill-Space Shooting · LRLL · Voyager · AdaRSI · Skill-RSI · HERO · PyRUA-REAL · ReSkill · TinyAstral · EmbodiedEvo — **22 works.**
 
-Each adds at least one genuinely new executable unit: a new code skill (ASPIRE, RATs, RoboSkill, LRLL, Voyager, SHAPER, ETA, Skill-Space Shooting), a new grasp/placement/control skill (Zetta), a new computation graph (GaP), a new symbolic predicate + handoff action (RoboHarness), a revised executable program distilling new skills (HarnessPAI, AdaHVLA, CaP-X), or a rebuilt reliably-executable atomic skill (RoboFoundry, SEES).
+Each adds at least one genuinely new executable unit: a new code skill (ASPIRE, RATs, RoboSkill, LRLL, Voyager, SHAPER, ETA, Skill-Space Shooting), a new grasp/placement/control skill (Zetta), a new computation graph (GaP), a new symbolic predicate + handoff action (RoboHarness), a revised executable program distilling new skills (HarnessPAI, AdaHVLA, CaP-X), or a rebuilt reliably-executable atomic skill (RoboFoundry).
 
 **Mixed / weight-leaning (noted, grade held at L3):**
 - **Zetta, RoboFoundry** — contain an L2 scheduling/context part; the new executable recovery skills (Zetta) / abstracted callable skills (RoboFoundry) are the L3 unit.
 - **RoboHarness** — `L3 (variant)`: new symbolic predicates + Memory-Bridge handoff actions are L3; SIMPACT *also* tunes low-level grasp params (partial weights) — secondary tag.
-- **SEES, RoboClaw** — `L3 (weight-leaning)`: the new executable competence (a failing atomic skill / long-horizon segment made reliably executable) is realized via adapter/policy weight updates. Boundary with L2 is close; graded L3 because a previously-infeasible action becomes executable, not merely tuned.
+- **Re-graded 2026-12-15 (L3 → weight-type L2): SEES, RoboClaw, Criticality World Model.** A full-text pass showed all three land their improvement in weights (shared family adapters / refined policies / specialist policies + a risk gate) while the *set* of atomic skills or task stages is unchanged — they make existing behaviour reliable, and add no nameable new executable unit. Their previous `L3 (weight-leaning)` label was doing too much work: "a previously-failing skill now works" is a reliability claim, not a capability-expansion claim. This is the boundary the criterion is meant to police.
 - **Voyager** — digital embodied world (Minecraft), included as a foundational reference for the growing-code-skill-library mechanism.
 
 ## L4 — RSI (improving the mechanism that produces improvements)
 
 - **PhysEvo** — `L3` **+ first physical work to touch the L4 lower bound**: it adds L3 units (joint-level control, observation tools, reusable skills) *and* its meta-agent **improves and reuses its own diagnostic tools**. Still the weakest L4 instance — the Revise→Test→Select meta-loop skeleton is fixed; it edits diagnostic *tools*, not the *selection logic*.
 
-**Nascent (self-described "toward RSI"; mechanically still enhanced L3):** ENPIRE · AgenticRobotics · RegenHarness · EmbodiedRSI · RPG — **5 works.** Each reaches toward the meta-level (evolving training/algorithm code, evidence-gated promotion protocols, value-of-information experiment selection, or revising its own system prompt) but keeps the improvement *protocol itself* fixed, so none demonstrates full recursive improvement of the improvement strategy.
+**Nascent (self-described "toward RSI"; mechanically still enhanced L3):** ENPIRE · AgenticRobotics · RegenHarness · EmbodiedRSI · RPG · EmbodiRSI — **6 works.** Each reaches toward the meta-level (evolving training/algorithm code, evidence-gated promotion protocols, value-of-information experiment selection, or revising its own system prompt) but keeps the improvement *protocol itself* fixed, so none demonstrates full recursive improvement of the improvement strategy.
 
 **Software-domain references (not physical AI, for contrast):** Darwin Gödel Machine `L4 (software/coding)` · Hyperagents `L4 (sim/software)` — included only to show how far the software domain has reached, against which physical-AI L4 is still only touched at its lower bound.
 

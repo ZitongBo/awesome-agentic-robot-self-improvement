@@ -47,7 +47,7 @@
 | **SimplEvo** | [2611.11509](https://arxiv.org/abs/2611.11509) | Memory & Knowledge | 自写文本记忆 | 🧪sim | [simplevo.md](./rsi/simplevo.md) |
 | **SERA** | [2610.29560](https://arxiv.org/abs/2610.29560) | Harness & System | 可编辑 harness（规划侧） | 🧪sim | [sera.md](./rsi/sera.md) |
 
-### L2 · 权重型（4，agent 决定改什么、优化器落到权重）
+### L2 · 权重型（7，agent 决定改什么、优化器落到权重）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
@@ -56,8 +56,11 @@
 | **FIND** | [2609.32069](https://arxiv.org/abs/2609.32069) | Model & Policy | 权重（残差 RL，agent 选任务） | 🤖real | [find.md](./rsi/find.md) |
 | **Compounding Physical RSI** | [2611.06654](https://arxiv.org/abs/2611.06654) | Model & Policy | 权重（行为正则离线 RL + 插值） | 🧪sim | [compounding-rsi.md](./rsi/compounding-rsi.md) |
 | **ESI** | [2611.18176](https://arxiv.org/abs/2611.18176) | Model & Policy | prompt + 技能接口 + 权重 | 🧪sim | [esi.md](./rsi/esi.md) |
+| **SEES** | [2609.32698](https://arxiv.org/abs/2609.32698) | Model & Policy | VLA 适配器权重 | 🧪sim | [sees.md](./rsi/sees.md) |
+| **RoboClaw** | [2603.11558](https://arxiv.org/abs/2603.11558) | Model & Policy | 策略权重 + 自复位数据 | 🤖real | [roboclaw.md](./rsi/roboclaw.md) |
+| **Criticality World Model** | [2607.28251](https://arxiv.org/abs/2607.28251) | Model & Policy | 世界模型 + 专家策略权重 | 🧪+🤖 | [criticality-wm.md](./rsi/criticality-wm.md) |
 
-### L3 · agent 驱动的能力扩张（新可执行单元，25）
+### L3 · agent 驱动的能力扩张（新可执行单元，22）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
@@ -75,14 +78,11 @@
 | **AdaHVLA** | [2609.29204](https://arxiv.org/abs/2609.29204) | Harness & System | 代码级 harness + 假设-修订-效果图 | 🤖real | [adahvla.md](./rsi/adahvla.md) |
 | **ETA / OpenETA** | [2608.03924](https://arxiv.org/abs/2608.03924) | Harness & System | 技能 / 经验（零晋升实证） | 🤖real | [eta.md](./rsi/eta.md) |
 | **Skill-Space Shooting** | [2609.38178](https://arxiv.org/abs/2609.38178) | Skills & Behaviors | 短技能 + 训练信号 | 🤖real | [skill-space-shooting.md](./rsi/skill-space-shooting.md) |
-| **SEES** | [2609.32698](https://arxiv.org/abs/2609.32698) | Model & Policy | VLA 适配器权重 | 🧪sim | [sees.md](./rsi/sees.md) |
-| **RoboClaw** | [2603.11558](https://arxiv.org/abs/2603.11558) | Model & Policy | 策略权重 + 自复位数据 | 🤖real | [roboclaw.md](./rsi/roboclaw.md) |
 | **LRLL** | [2406.18746](https://arxiv.org/abs/2406.18746) | Skills & Behaviors | 技能/策略库（无梯度） | 🤖real | [lrll.md](./rsi/lrll.md) |
 | **Voyager** | [2305.16291](https://arxiv.org/abs/2305.16291) | Skills & Behaviors | 代码技能库 | 🧪sim | [voyager.md](./rsi/voyager.md) |
 | **AdaRSI** | [2610.20474](https://arxiv.org/abs/2610.20474) | Harness / Model | 代码 + 按需微调 | 🤖real | [adarsi.md](./rsi/adarsi.md) |
 | **Skill-RSI** | [2610.25114](https://arxiv.org/abs/2610.25114) | Skills & Behaviors | 冻结技能（编译产物） | 🧪sim | [skill-rsi.md](./rsi/skill-rsi.md) |
 | **HERO** | [2607.26809](https://arxiv.org/abs/2607.26809) | Skills & Behaviors | 闭环视觉运动策略 | 🤖real | [hero.md](./rsi/hero.md) |
-| **Criticality World Model** | [2607.28251](https://arxiv.org/abs/2607.28251) | Model & Policy | 世界模型 + 专家策略权重 | 🧪+🤖 | [criticality-wm.md](./rsi/criticality-wm.md) |
 | **PyRUA-REAL** | [2611.06768](https://arxiv.org/abs/2611.06768) | Harness & System | 程序（部署时无模型） | 🤖real | [pyrua-real.md](./rsi/pyrua-real.md) |
 | **ReSkill** | [2611.10510](https://arxiv.org/abs/2611.10510) | Skills & Behaviors | 任务图节点 + 技能 | 🤖real | [reskill.md](./rsi/reskill.md) |
 | **TinyAstral** | [2610.41216](https://arxiv.org/abs/2610.41216) | Harness & System | harness → 蒸馏进 4B 学生 | 🧪sim | [tinyastral.md](./rsi/tinyastral.md) |
