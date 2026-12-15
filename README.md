@@ -59,18 +59,60 @@ A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-a
 
 The full per-work table (backbone, interface, environment, benchmark, headline result, note link) is in [`notes/README.md`](./notes/README.md).
 
-### The organizing axis: what the agent acts through
+### Dimension 1 · Action authority: what one action is
 
 Track 2 grades *how much* a system changes itself. This track asks a different question — **how does the agent touch the robot** — because that is the variable that predicts reported results across the archive: what an action is, who resolves it into motion, and who closes the loop.
 
-| Family | The agent acts through | Who closes the loop | What the contract costs | Representative works |
+| Authority | An action is… | Who closes the loop | What the contract costs | Works |
 |---|---|---|---|---|
-| **A. Over a learned policy** | Semantic tool calls (`pick(obj)`, `place(obj, tray)`) | The VLA's own network | Demonstrations, plus a served policy | Reins · Compass · Observation-Guided Coordination |
-| **B. Code over primitives** | A curated library: grasp sampler, IK, joint and gripper moves | The agent, between primitive calls | Someone writes and maintains the primitive set | CARIO · LEAP · ToaSt · Harness² · URAI · Kinex · MAESTRO |
-| **C. Direct action emission** | End-effector poses, one per turn | The agent, every step | Paid per step, in agent turns | EVA · HexaShell · Uni-Robot-Agent · ORA · PyRUA-Coder |
-| **D. Native robot stack** | ROS 2 topics / services / actions via ros2cli and rclpy | The agent, in code it writes itself | Free — the robot already ships the interface | ANCHOR · OpenRUA |
+| **S · Skill selection** | A choice from a fixed skill / policy set, nothing new written | The selected skill's own loop | Someone trains and serves every skill | — (boundary only: EmboEagle) |
+| **T · Tool orchestration** | A schema'd call to a tool that returns a measured result | The agent, between calls | Tool schemas and a supervisor that checks every motion | Reins · ANCHOR · Uni-Robot-Agent · ORA · Embo-Harness |
+| **C · Code synthesis** | An executable program composing perception, planning and control | The agent, inside the program it wrote | Primitives must exist to be composed | CARIO · LEAP · Compass · Obs-Guided Coordination · Harness² · URAI · Kinex · MAESTRO |
+| **P · Pose emission** | An end-effector pose or action chunk, resolved by IK | The agent, every turn | Paid per step, in agent turns and tokens | EVA |
+| **D · Native stack** | Code written against the robot's own API / CLI (ROS 2, vendor SDK) | The agent, in code running on the robot | Free — the robot already ships the interface | HexaShell · PyRUA-Coder |
 
-The same axis is formalized in *RoboAgentLab* ([arXiv:2611.39431](https://arxiv.org/abs/2611.39431)) as an observation grid (raw sensors / supplied perception tools / privileged state) crossed with action authority (fixed executor / tool orchestration / code synthesis). Families A–D above are its action axis read from the robot's side.
+*RoboAgentLab* ([arXiv:2611.39431](https://arxiv.org/abs/2611.39431)) formalizes the same thing as action authority (fixed executor / tool orchestration / code synthesis) crossed with an observation grid (raw sensors / supplied perception tools / privileged state); S–D above is that axis read from the robot's side, with pose emission and the native stack split out because they behave differently in practice.
+
+### Dimensions 2–6: what else the archive varies along
+
+| Dimension | Values | What it decides | Distribution across the 22 core works |
+|---|---|---|---|
+| **Observation channel** | Raw RGB(-D) only / supplied perception tools (calibrated depth, triangulation, tactile-as-text) / privileged simulator state | How much of the perception gap the agent must close with its own reasoning | Almost all supply perception tools; EVA is the raw-only case; ToaSt adds a tactile channel |
+| **Backbone & learning** | Closed, frozen / open-weight, frozen / open-weight, post-trained (sim RL) / a served policy model | The ceiling, and whether any of the gain sits in weights | closed 19 ｜ open-frozen 2 ｜ open post-trained 1 |
+| **Task type** | Manipulation / mobile manipulation / navigation / mixed | Which physical regime the result transfers to | manipulation 15 ｜ +mobile manipulation 3 ｜ +navigation 1 ｜ mixed 4 (types overlap) |
+| **Evidence environment** | Sim only / real only / both | How much of the claim is physically grounded | both 11 ｜ sim only 9 ｜ real only 2 |
+| **Relation to Track 2** | None / L1 / L2 / L3 / offline-trained | Whether the same system also retains an improvement | none 7 ｜ L1 6 ｜ L2 6 ｜ L3 2 ｜ offline 1 |
+
+The first two dimensions describe **what the system looks like**; the last three describe **how hard the evidence is**. A row that is all-green on the first two and thin on the last three is the common case in this archive, and the reason the boundary rule below matters.
+
+### The 22 core works, classified
+
+| Work | Authority | Backbone & learning | Task type | Evidence | Track-2 relation |
+|---|---|---|---|---|---|
+| Reins | T | Closed, frozen (GPT-6.1 Sol) | Manipulation, private real | Real only | L1 |
+| ANCHOR | T | Closed, swappable planner | Navigation + mobile manipulation | Sim only | L2 |
+| Uni-Robot-Agent | T (C mode available) | Open, frozen (Qwen3.8-FlashNext) | Manipulation | Sim + real | L1 |
+| ORA | T | Open, frozen (DeepSeek-V4.1-Flash) | Manipulation | Sim only | L1 |
+| Embo-Harness | T + P | Closed, frozen (Astra) | Manipulation | Sim + real | Diagnostic |
+| CARIO | C | Closed coding agent | Mobile manipulation | Sim + real | L1 |
+| LEAP | C | Closed (LM writes Lean 4) | Manipulation + mixed | Sim + real | L2 |
+| Compass | C → frozen VLA | Closed (Astra via Codex CLI) | Manipulation, private real | Real only | L1/L2 boundary |
+| Obs-Guided Coordination | C → frozen VLA | Closed | Manipulation | Sim only | L2 |
+| Harness² | C | Closed coding agent | Manipulation | Sim + real | L3 ⚠️ |
+| URAI | C | Closed (GPT-6 / Claude) | Manipulation | Sim + real | L2 |
+| Kinex | C | Closed | Manipulation + mixed | Sim + real | L3 ⚠️ |
+| MAESTRO | C | Closed (large VLM) | Manipulation + mobile manipulation | Sim + real | L2 |
+| EVA | P | Closed VLM frozen + local IK | Manipulation | Sim + real | L1 |
+| HexaShell | D | Closed (Codex + Astra) | Manipulation | Sim + real | L2 |
+| PyRUA-Coder | D | Open, 27B post-trained in sim RL | Manipulation | Sim + real | Offline-trained (not graded) |
+| X-Harness | S / T / C / P swept | Six VLMs, no weight updates | Manipulation + mixed | Sim only | Diagnostic |
+| JustRUA | Action-interface ablation | Closed (GPT-6) | Manipulation | Sim only | Diagnostic |
+| EBench | P vs T, controlled | Closed (Astra) | Manipulation | Sim only | Diagnostic |
+| Astranomy | Three roles (direct / agentic / orchestrated) | Closed (Astra) | Manipulation | Sim only | Diagnostic |
+| ToaSt | P + C | Closed (Astra, Fable 5.2) | Tactile manipulation | Sim only | Diagnostic (perception tool) |
+| Trajectory Diagnosis | None — emits a report | Closed, frozen | Mixed (Casa365) | Sim only | L4 component |
+
+Boundary references are deliberately outside this table: RoboLive (latent action routing), EmboEagle (subtask-conditioned WAM + gate), Cairn (trajectory prior steering a frozen VLA), RobotUse (intent harness), the VLA cross-embodiment study, and Praxis-1 (a policy model, not an agent). They are catalogued because they are the routes an RUA is most often confused with, and their notes state the boundary explicitly.
 
 ### What the cross-work reading shows
 
