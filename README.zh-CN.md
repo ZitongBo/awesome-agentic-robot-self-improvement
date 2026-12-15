@@ -15,7 +15,7 @@
 ![Verified](https://img.shields.io/badge/entries-arXiv%20verified-2ea44f?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)
 
-**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **51** 项具身自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 14 ｜ L3 · 27 ｜ L4 · 1 触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
+**22** 篇核心 RUA 工作 ｜ **6** 篇邻近路线边界对照  ·  **62** 项具身自我改进工作（L1 · 8 ｜ L1–L2 · 1 ｜ L2 · 19 ｜ L3 · 31 ｜ L4 · 1 + 2 项触及下沿）  ·  **5** 个 RSI 审计基准  ·  **10** 篇 survey  ·  2 项软件域对照
 
 **RUA 轨：** [RUA 归档](#轨道-1--robot-use-agentsrua参考归档) · [RUA 笔记](./notes/README.md) · [基准与结果](./BENCHMARKS.md)  ·  **RSI 轨：** [判级口径](#track-2--rsi-判级口径一句话决策) · [L1–L4 清单](#清单) · [按改进对象索引](#按改进对象索引正交视图) · [逐篇详表](./PAPERS.md) · [分级说明](./CLASSIFICATION.md)
 - **[SURVEY.md](./SURVEY.md)** — 完整的机制分级综述文章（12 节）：历史脉络、L1–L4 判据、系统解剖（软件改进机制 ⊕ 具身底座）、真伪验证、使能技术缺口、物理 L4/L5 结论，含两张图。
@@ -50,19 +50,55 @@
 
 ## 轨道 1 · Robot-Use Agents（RUA）参考归档
 
-前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人。这些作为**能力参考**归档：多数为固定 harness / 冻结权重、无部署后改进闭环，因此不评 L 级。逐篇笔记（骨干、接口、基准结果、与自改进的关系）见 [`notes/README.md`](./notes/README.md)。
+前沿 MLLM/VLM 作为智能体，通过 Code-as-Policy、工具调用或 VLM+VLA/WAM 混合 harness 驱动物理机器人。这些作为**能力参考**归档：多数为固定 harness / 冻结权重、无部署后改进闭环，因此不评 L 级。22 篇核心工作 + 6 篇边界对照，按研究问题分五组：
 
-| 分组 | 聚焦 | 工作 |
+- **A. 闭源前沿模型 + 固定 harness** — Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell
+- **B. 开源权重 / 可重训 RUA** — Uni-Robot-Agent · ORA · PyRUA-Coder 1.0
+- **C. Harness / 工具自动构造** — Harness² · URAI · Kinex · MAESTRO
+- **D. 大规模诊断与基准** — X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis
+- **E. 邻近路线（仅作边界）** — RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1
+
+逐篇完整表（骨干、接口、环境、基准、头条结果、笔记链接）见 [`notes/README.md`](./notes/README.md)。
+
+### 组织轴：智能体通过什么作用于机器人
+
+轨道 2 判的是*一个系统改了自己多少*。本轨问的是另一个问题——**智能体怎么碰到机器人**——因为这正是全档结果的实际预测变量：一个「动作」是什么、谁把它解析成运动、谁闭合回路。
+
+| 族 | 智能体通过什么动作 | 谁闭合回路 | 这个契约的代价 | 代表工作 |
+|---|---|---|---|---|
+| **A. 套在学习策略之上** | 语义工具调用（`pick(obj)`、`place(obj, tray)`） | VLA 自己的网络 | 要示范数据，还要把策略服务起来 | Reins · Compass · Observation-Guided Coordination |
+| **B. 在基元之上写代码** | 自建库：抓取采样器、IK、关节与夹爪动作 | 智能体，在基元调用之间 | 得有人写并维护这套基元 | CARIO · LEAP · ToaSt · Harness² · URAI · Kinex · MAESTRO |
+| **C. 直接输出动作** | 末端位姿，一轮一个 | 智能体，每一步 | 按步付费，付的是 agent 轮次 | EVA · HexaShell · Uni-Robot-Agent · ORA · PyRUA-Coder |
+| **D. 机器人原生栈** | ROS 2 topic / service / action，走 ros2cli 与 rclpy | 智能体，在它自己写的代码里 | 免费——机器人本来就带这个接口 | ANCHOR · OpenRUA |
+
+同一条轴在 *RoboAgentLab*（[arXiv:2611.39431](https://arxiv.org/abs/2611.39431)）里被形式化为「观测网格（原始传感器 / 提供的感知工具 / 特权状态）× 动作权限（固定执行器 / 工具编排 / 代码合成）」。上面的 A–D 就是它的动作轴，从机器人一侧读。
+
+### 横向阅读得到的四条
+
+**1. 改接口比换骨干模型更能抬高分数。** 固定策略、只改它能看见什么和能做什么：JustRUA 在 RoboDojo 上从 29.7 提到 50.3（改的是 harness、动作接口、经验复用与场景几何）；X-Harness 用一套参考 harness 在 47 万次 rollout 上拿到 +42.8；ToaSt 把触觉变成代码可判读的文本，不动权重就把 code-as-policy 成功率从 73.6 抬到 85.3（Astra）、78.9 到 96.7（Fable 5.2）；Compass 靠编译出的 task field 在四个真机双臂任务上从 6.7% 做到 76.7%；Reins 在五个真机双臂任务上 88%，去掉 harness 后猜杯类任务直接全败、耗时 8×。
+
+**2. 好 harness 能让开源权重打赢裸的闭源前沿模型。** ORA 用 DeepSeek-V4.1-Flash + ReAct harness，RoboTwin 69.2%、LIBERO-Pro 81.4%，约 $0.35/解出任务；Robo-Harness K1 把 Gemini 3.7 Flash 抬到 LIBERO-PRO 77.8%，高于 GPT-6 Astra 仅 RGB harness 的 61.1%，并把 Astra 本身抬到 88.9%；Uni-Robot-Agent 的 Qwen3.8-FlashNext 在 RoboDojo 拿 31.39，对 Astra-RoboProbe 的 28.97。骨干质量仍决定天花板，但 harness 决定这个天花板有多少够得着。
+
+**3. 真正的瓶颈是延迟与 token 成本，不是准确率。** Astranomy 实测每次推理调用 18.56 s；PyRUA-Coder 单张 4090 上约 1 s/轮，token 比 CoT 原生的对手少 18–45×；Kinex 靠 harness 蒸馏做到墙钟 −32%、成本 −49%；EBench 发现 harness-with-policy 以低得多的 token 匹配最强裸策略，但短程任务上直接控制仍占优。
+
+**4. 这些数字不可比，归档本身也承认。** 成功率在协议、工具集、记忆预算、成功判定器上都不同。全档唯一一处受控对照是 EBench 的「直接控制 vs harness-with-policy、共享观测协议」——它是例外而非默认。上面的数字读方向，不读幅度。
+
+### 各基准压的是什么
+
+| 基准 | 压什么 | 为何在本轨反复出现 |
 |---|---|---|
-| **A. 闭源前沿模型 + 固定 harness** | 现成 VLM、感知/原子动作工具、条件链、第二实例叙述者 | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
-| **B. 开源权重 / 可重训 RUA** | 开源权重模型、统一 harness、仿真训练的代码动作智能体 | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
-| **C. Harness / 工具自动构造** | 编写并留存工具/技能的编程智能体；蒸馏成可复用程序的 harness | Harness² · URAI · Kinex · MAESTRO |
-| **D. 大规模诊断与基准** | 受控消融、harness 分类、触觉状态解释器、轨迹诊断 | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
-| **E. 邻近路线（边界）** | 隐动作路由、子任务条件化 WAM + 门控、引导冻结 VLA 的轨迹先验、意图 harness、跨本体 VLA、WAM 底座模型 | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
+| **RoboDojo** | 双臂、42 个任务、五个维度 | RUA 默认榜；A/C/D 组多数工作都报它 |
+| **LIBERO / Pro / Plus / Shift / Mem** | 扰动轴：位置、任务、语义、长程、记忆 | 区分「成功过一次」与「场景变了还能成」 |
+| **RoboTwin 2.0 / C2R** | clean→randomized、跨本体 | 测接口能不能迁移，而不只是策略 |
+| **RoboCasa / 365** | 长程家务、多任务 × 多回合 | 给 harness 与技能库工作提供廉价体量 |
+| **RoboLab-120** | 同一任务集上的 agentic 与 policy 两种角色 | 唯一按*角色*（direct / agentic / orchestrated）排序的榜 |
+| **CaP-Bench** | code-as-policy 成功率 | B、D 两族的原生度量 |
+| **BEHAVIOR-1K / OmniGibson** | 跨本体的长程**移动操作** | 本档的移动操作压力测试（CARIO、ANCHOR） |
+| **EBench** | 直接控制 vs harness，同一观测协议 | 全档其他地方缺的受控消融 |
 
-**RUA 工作使用的基准：** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench。逐工作基准、环境、指标与头条结果汇总在 [`BENCHMARKS.md`](./BENCHMARKS.md)。成功率协议、工具集、记忆预算与评判器各不相同——**不是排行榜**。
+逐工作的基准、环境、指标与头条结果汇总在 [`BENCHMARKS.md`](./BENCHMARKS.md)，该文件还按任务类型（操作 / 导航 / 移动操作 / 混合）标注了每个仿真条目。
 
-**边界规则：** 本轨记录*智能体如何搭建、表现如何*。一篇同时留存并演化工具/技能/playbook 的 RUA 工作进入下方 L1–L4 表，按"新增可执行单元"判据定级。
+**边界规则：** 本轨记录*智能体如何搭建、表现如何*。一篇同时留存并演化工具/技能/playbook 的 RUA 工作进入下方 L1–L4 表，按"新增可执行单元"判据定级——目前 Harness²、URAI、Kinex、MAESTRO 是这样跨过来的，Trajectory Diagnosis 提供了 L4 回路所需的证据化诊断环节。
 
 ## Track 2 · RSI 判级口径（一句话决策）
 

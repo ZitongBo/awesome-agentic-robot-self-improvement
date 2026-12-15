@@ -49,19 +49,55 @@ An RUA work that also retains and evolves tools/skills/playbooks moves into the 
 
 ## Track 1 · Robot-Use Agents (RUA), reference archive
 
-A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. Per-work notes (backbone, interface, benchmark result, relation to self-improvement) are in [`notes/README.md`](./notes/README.md).
+A frontier MLLM/VLM acts as an agent that drives a physical robot through Code-as-Policy, tool calls, or a hybrid VLM+VLA/WAM harness. These are archived as **capability references**: most are fixed-harness / frozen-weight with no post-deployment improvement loop, so they carry no L-grade. 22 core works plus 6 boundary references, in five research-question groups:
 
-| Group | Focus | Works |
+- **A. Closed-frontier-model + fixed harness** — Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell
+- **B. Open-weight / retrainable RUA** — Uni-Robot-Agent · ORA · PyRUA-Coder 1.0
+- **C. Harness / tool auto-construction** — Harness² · URAI · Kinex · MAESTRO
+- **D. Large-scale diagnosis & benchmarks** — X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis
+- **E. Neighboring routes (boundary only)** — RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1
+
+The full per-work table (backbone, interface, environment, benchmark, headline result, note link) is in [`notes/README.md`](./notes/README.md).
+
+### The organizing axis: what the agent acts through
+
+Track 2 grades *how much* a system changes itself. This track asks a different question — **how does the agent touch the robot** — because that is the variable that predicts reported results across the archive: what an action is, who resolves it into motion, and who closes the loop.
+
+| Family | The agent acts through | Who closes the loop | What the contract costs | Representative works |
+|---|---|---|---|---|
+| **A. Over a learned policy** | Semantic tool calls (`pick(obj)`, `place(obj, tray)`) | The VLA's own network | Demonstrations, plus a served policy | Reins · Compass · Observation-Guided Coordination |
+| **B. Code over primitives** | A curated library: grasp sampler, IK, joint and gripper moves | The agent, between primitive calls | Someone writes and maintains the primitive set | CARIO · LEAP · ToaSt · Harness² · URAI · Kinex · MAESTRO |
+| **C. Direct action emission** | End-effector poses, one per turn | The agent, every step | Paid per step, in agent turns | EVA · HexaShell · Uni-Robot-Agent · ORA · PyRUA-Coder |
+| **D. Native robot stack** | ROS 2 topics / services / actions via ros2cli and rclpy | The agent, in code it writes itself | Free — the robot already ships the interface | ANCHOR · OpenRUA |
+
+The same axis is formalized in *RoboAgentLab* ([arXiv:2611.39431](https://arxiv.org/abs/2611.39431)) as an observation grid (raw sensors / supplied perception tools / privileged state) crossed with action authority (fixed executor / tool orchestration / code synthesis). Families A–D above are its action axis read from the robot's side.
+
+### What the cross-work reading shows
+
+**1. Interface engineering moves scores further than swapping the backbone.** Holding the policy fixed and changing only what it can see and do: JustRUA takes RoboDojo from 29.7 to 50.3 by altering harness, action interface, experience reuse and scene geometry; X-Harness reports +42.8 points from a reference harness across 470k rollouts; ToaSt turns touch into code-judgable text and lifts code-as-policy success from 73.6 to 85.3 (Astra) and 78.9 to 96.7 (Fable 5.2) without touching weights; Compass goes from 6.7% to 76.7% on four real dual-arm tasks by compiling a task field; Reins reports 88% on five real dual-arm tasks, and removing its harness makes the cup-guessing tasks fail outright at 8× the wall-clock.
+
+**2. A good harness lets open weights beat a bare closed frontier model.** ORA pairs DeepSeek-V4.1-Flash with a ReAct harness for 69.2% on RoboTwin and 81.4% on LIBERO-Pro at roughly $0.35 per solved case; Robo-Harness K1 lifts Gemini 3.7 Flash to 77.8% on LIBERO-PRO, above GPT-6 Astra's 61.1% with an RGB-only harness, and lifts Astra itself to 88.9%; Uni-Robot-Agent puts Qwen3.8-FlashNext at 31.39 on RoboDojo against Astra-RoboProbe's 28.97. Backbone quality still sets the ceiling — but the harness sets how much of it is reachable.
+
+**3. Latency and token cost, not accuracy, are the binding constraint.** Astranomy measures 18.56 s per inference call; PyRUA-Coder reaches ~1 s per turn on a single 4090 and 18–45× fewer tokens per episode than a chain-of-thought-native rival; Kinex reports −32% wall-clock and −49% cost from harness distillation; EBench finds a harness-with-policy matching the strongest bare policy at far lower token spend, with direct control still winning short-horizon tasks.
+
+**4. The numbers are not comparable, and the archives say so.** Success rates differ in protocol, tool set, memory budget and success checker. The one controlled comparison in the set — EBench's direct-control vs harness-with-policy under a shared observation protocol — is the exception, not the rule. Read the figures above as direction, not magnitude.
+
+### Which benchmark stresses what
+
+| Benchmark | What it stresses | Why it recurs in this track |
 |---|---|---|
-| **A. Closed-frontier-model + fixed harness** | Off-the-shelf VLM, perception/atomic-action tools, conditional chains, second-instance narrator | Reins · CARIO · ANCHOR · EVA · LEAP · Compass · Obs-Guided Coordination · HexaShell |
-| **B. Open-weight / retrainable RUA** | Open-weight models, unified harnesses, sim-trained code-action agents | Uni-Robot-Agent · ORA · PyRUA-Coder 1.0 |
-| **C. Harness / tool auto-construction** | Programming agents that build and persist tools/skills; harnesses distilled into reusable programs | Harness² · URAI · Kinex · MAESTRO |
-| **D. Large-scale diagnosis & benchmarks** | Controlled ablations, harness taxonomies, tactile state interpreters, trajectory diagnosis | X-Harness · JustRUA · EBench · Astranomy · Embo-Harness · ToaSt · Trajectory Diagnosis |
-| **E. Neighboring routes (boundary)** | Latent action routing, subtask-conditioned WAM + gate, trajectory priors steering frozen VLA, intent harness, cross-embodiment VLA, WAM base model | RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1 |
+| **RoboDojo** | Dual-arm, 42 tasks, five dimensions | The default RUA leaderboard; most A/C/D works report it |
+| **LIBERO / Pro / Plus / Shift / Mem** | Perturbation axes: position, task, semantic, long-horizon, memory | Separates "works once" from "works after the scene changes" |
+| **RoboTwin 2.0 / C2R** | Clean-to-randomized, cross-embodiment | Tests whether the interface ports, not just the policy |
+| **RoboCasa / 365** | Long-horizon household, many tasks × episodes | Cheap volume for harness and skill-library work |
+| **RoboLab-120** | Agentic and policy roles on one task set | The only board that ranks *roles* (direct / agentic / orchestrated) |
+| **CaP-Bench** | Code-as-policy success | Native measure for families B and D |
+| **BEHAVIOR-1K / OmniGibson** | Long-horizon **mobile manipulation** across embodiments | The mobile-manipulation stress in this set (CARIO, ANCHOR) |
+| **EBench** | Direct control vs harness, same observation protocol | The controlled ablation the rest of the archive lacks |
 
-**Benchmarks used across RUA works:** RoboDojo · RoboTwin 2.0/C2R · LIBERO/Pro/Shift/Mem · RoboCasa/365 · RoboLab-120 · BEHAVIOR-1K/OmniGibson · SimplerEnv · RoboMME · ManiSkill3 · VLABench · RMBench · UniVTAC/OpenViTac · R2R-CE · EBench. Per-work benchmark, environment, metric, and headline result are tabulated in [`BENCHMARKS.md`](./BENCHMARKS.md). Success rates use different protocols, tool sets, memory budgets, and checkers — **not a leaderboard**.
+Per-work benchmark, environment, metric and headline result are tabulated in [`BENCHMARKS.md`](./BENCHMARKS.md), which also tags each simulation entry by task type (manipulation / navigation / mobile manipulation / mixed).
 
-**Boundary rule:** this track records *how the agent is built and how it performs*. An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table below, where its grade is assigned by the "new executable unit" criterion.
+**Boundary rule:** this track records *how the agent is built and how it performs*. An RUA work that also retains and evolves tools/skills/playbooks moves into the L1–L4 table below, where its grade is assigned by the "new executable unit" criterion — currently Harness², URAI, Kinex and MAESTRO cross over this way, and Trajectory Diagnosis supplies the evidence-grounded diagnosis stage an L4 loop needs.
 
 ## Track 2 · RSI grading criterion (one-line decision)
 
