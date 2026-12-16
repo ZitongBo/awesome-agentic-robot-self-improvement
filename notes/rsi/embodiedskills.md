@@ -1,20 +1,26 @@
-# EmbodiedSkills: A Unified Framework for Orchestrating, Training and Deploying VLA Agents
+# EmbodiedSkills: A Unified Framework for Orchestrating, Training, and Deploying VLA Agents
 
-- **arXiv**: [2609.01281](https://arxiv.org/abs/2609.01281) · **venue**: `arXiv 2026`
+- **arXiv**: [2609.01281](https://arxiv.org/abs/2609.01281) · **venue**: `arXiv 2026`（v1 [cs.RO] 2026-09-01，浙大 + 南航 + Cornell + DEEP Robotics）
 - **级别**: `L1~L2`（固定技能接口 + 可选在线适配） ｜ **改进对象**: Harness & System ｜ **改进载体**: 技能接口 / 前后置检查
-- **骨干**: VLA 技能集 ｜ **执行**: 🧪sim ｜ **核验**: ✅ verified ｜ **开源**: —
+- **骨干**: Qwen3-VL 调度器（SFT）+ OpenPI π₀.₅ 低层 VLA ｜ **执行**: 🧪sim（RoboTwin 2.0 / LIBERO / RMBench） ｜ **核验**: ✅ 全文 ｜ **开源**: —
 
 ## 一句话
-给 VLA 技能定一个统一接口：执行前做前置条件预检、执行后做结果校验，并把轨迹记录下来供可选的在线适配。
+把每个技能决策当"执行提案"：运行时在执行前校验前置条件（preflight）、执行后校验结果（verify），并把规划/执行/验证/恢复全部落成结构化轨迹——接口固定，低层 VLA 可换。
 
 ## 机制
-技能声明前置条件与成功判据 → 编排器在调用前 preflight、调用后 verify → 失败则重试/换技能 → 轨迹落库，可选用作在线适配数据。接口固定，技能集合不在部署中扩张。
+- **六相 AgentLoop**：Observe / Plan / Preflight / Execute / Verify / Recover，非固定管线——policy 可随时重观测、改计划、续跑、恢复。
+- **策略-运行时分离**：policy 只出三种结构化决策（RunSkill / AdvanceStage / FinishRun）；运行时用 guard 检查相位兼容、参数完备、artifact 新鲜度（陈旧观测自动失效）、合法状态转移，违规决策记为证据而非默默执行。
+- **技能契约** k=(typed IO, pre, exec, post, fail)：模型输出只是"提案"，校验通过才变 typed artifact 进共享任务态；失败留痕供下轮决策。
+- **训练**：组件级监督为主（planner / scheduler / verifier 各自用 deployment-consistent 轨迹 SFT，低层 VLA 用子任务示范适配）；**GRPO 式闭环在线优化是可选补充**（组内归一 + masked clipped objective），作者明说"episode 级归因太粗，不当作主结果来源"。
 
 ## 新增的可执行单元
-无。适配只改参数/权重，不新增可命名技能。
+无。适配只改参数/权重，不新增可命名技能；技能集合在部署中不扩张。
 
-## 评测与数字
-仿真多任务上的编排与校验收益；本仓库未收录具体百分比。
+## 评测与数字（全文核验补入）
+- **RoboTwin 2.0** 50 任务 × 100 回合：任务适配 π₀.₅ 宏平均 **86.20%** vs LingBot-VA 参照 82.74（**+3.46pp**），39/50 任务提升（Hanging Mug +20 最大）。
+- **LIBERO** 四套件：**97.40** vs OpenPI 官方 96.85（+0.55pp；Long 92.4→**93.6** 最大涨幅）。
+- **RMBench 记忆依赖 4 任务**：宏平均 **12.5%**（DP 5.0 / ACT 4.8 / π₀.₅ 5.5 / X-VLA 7.3）——留痕接口在"下一步依赖历史"场景仍远未解决。
+- **AgentLoop 消融**（5000 回合）：Full ≫ w/o Verify ≫ w/o Subtask ≫ One-chunk/subtask（如 Adjust Bottle 98/85/59/0），证明子任务条件 + 中间验证 + 可续跑三者缺一不可。
 
 ## 局限 · 为什么定这一级
-结构上是"固定管线的 RUA"：有 agent、有验证、有数据留存，但**决定改进什么**的环节不存在，留存的数据是否回流由人决定 → L1~L2，不给 L3。
+结构上是"固定管线的 RUA"：有 agent、有验证、有数据留存，但**决定改进什么**的环节不存在，留存的数据是否回流由人决定（在线优化"optional"且无主结果）→ L1~L2，不给 L3。全文核验确认此判断：所有收益都来自"接口 + 检查"本身，与跨回合自我改进无关。
