@@ -183,8 +183,8 @@
 | Uni-Robot-Agent | [2611.01560](https://arxiv.org/pdf/2611.01560) | Qwen3.8-FlashNext · shared tool API; CaP/Hybrid/Clean | 🧪 RoboDojo + 🤖 19 tasks | RoboDojo 31.39 (vs Astra–RoboProbe 28.97) | [uni-robot-agent.md](./uni-robot-agent.md) |
 | ORA | blog (UCSD Hao AI Lab) | DeepSeek-V4.1-Flash · ReAct, no VLA | 🧪 RoboTwin C2R, LIBERO-Pro | RoboTwin 69.2%; LIBERO-Pro 81.4% | [ora.md](./ora.md) |
 | PyRUA-Coder 1.0 | [2612.17172](https://arxiv.org/abs/2612.17172) | 27B code-action agent · RCD + RL, sim-trained | 🧪 4 sim + 🤖 Franka FR3 dual-arm | tokens −18–45×; ~1s/round; RoboTwin 2.0 57.1%, 3.8× strongest VLA/WAM | [pyrua-coder.md](./pyrua-coder.md) |
-| Emerge-Harness | [2612.22178](https://arxiv.org/abs/2612.22178) | 主 agent + LoRA VLA 专家 · 技能请求 q=(k,l,b) | 🧪+🤖 | ⚠️ 摘要级，数字待全文 | [emerge-harness.md](./emerge-harness.md) |
-| Fast-RUA | [2612.06021](https://arxiv.org/abs/2612.06021) | 开源模型 · 3D 感知工具直调，SFT+RL | 🧪sim | ⚠️ 摘要级；工具调用 <1s | [fast-rua.md](./fast-rua.md) |
+| Emerge-Harness | [2612.22178](https://arxiv.org/abs/2612.22178) | 主 agent + LoRA VLA 专家 · 技能请求 q=(k,l,b) | 🧪+🤖 | LIBERO-Plus 89.3→92.5（回训后）；真机长程 96% vs π₀.₅ 87% | [emerge-harness.md](./emerge-harness.md) |
+| Fast-RUA | [2612.06021](https://arxiv.org/abs/2612.06021) | 开源 Qwen3.8-27B · 3D 感知工具直调，SFT+RL | 🧪sim+🤖 | LIBERO 88.76%（30 更新≈650 GPUh，比 PEAR 省 30×）；RoboLab-120 20→50.8%；真机 70% | [fast-rua.md](./fast-rua.md) |
 
 ## C. Harness / tool auto-construction and evolution
 
