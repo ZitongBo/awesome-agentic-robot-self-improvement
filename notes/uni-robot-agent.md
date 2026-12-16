@@ -1,30 +1,30 @@
-# Uni-Robot-Agent: A General Unified Harness for Robot-Use Agents
+# uni-robot-agent: Democratizing Robot-Use Agents — A Unified Harness with Open Models
 
-- **arXiv**: [2611.01560](https://arxiv.org/pdf/2611.01560) · **v2**: 2026-11-01 · **机构**: 清华 + 伯克利方向（36氪报道）
-- **路线**: B · 开放权重 / 可跨模型-本体-环境的统一 harness
-- **基座模型**: 开箱 Qwen3.8-FlashNext；支持 Code-as-Policy、Hybrid（VLM+VLA/WAM）、Clean Mode · **动作接口**: 共享工具接口 / 反馈格式
-- **环境**: 🧪sim（RoboDojo）+ 🤖real（19 真机任务） · **开源**: 📂open · GitHub `Open-RUA/uni-robot-agent` · 项目页 openrua.ai/uni-robot-agent
-- **Verif**: ✅ verified（摘要 + 项目页报道）
+- **arXiv**: [2611.01560](https://arxiv.org/abs/2611.01560) · **v1**: 2026-11-01 · **机构**: 清华 + UC Berkeley（Zhiyuan Liu、Pieter Abbeel、Ning Ding 等）
+- **路线**: B · 开放权重 / 可跨模型-本体-环境的统一 harness（为后续 RUA 训练铺底）
+- **基座模型**: 开箱 Qwen3.8-Flash-Next / DeepSeek 系均可挂 · **动作接口**: 共享工具集（motion/perception/skills/episode）+ 环境适配器（N 工具 × M 环境免 N×M 实现）
+- **环境**: 🧪sim（RoboDojo）+ 🤖real（19 真机桌面任务） · **开源**: 📂open · GitHub `Open-RUA/uni-robot-agent` · 项目页 openrua.ai/uni-robot-agent
+- **Verif**: ✅ 全文
 
 ## 动机
-RUA 系统各自绑定特定模型、本体或环境，工具接口、反馈格式、harness 流程不可互换。目标是做一个**统一 harness**：同一套工具/反馈/流程跨模型、跨本体、跨环境复用。
+RUA 研究被闭源前沿模型锁死：只能当黑盒调 API，无法研究"继续训练"，大规模交互成本也压不下来。先要把 harness 做成**统一、高效、真实（无特权输入）、模块化**的地基，才能系统性地榨干开放权重模型的既有能力并支撑后续训练。
 
 ## 架构与机制
-- **共享工具接口与反馈格式**：模型只面对同一套观察/动作/反馈协议。
-- **三种模式**：Code-as-Policy（模型写代码执行）、Hybrid（VLM 推理 + 冻结 VLA/WAM 执行）、Clean Mode（精简流程）。
-- **推理-执行重叠**：模型推理与工具执行并行重叠，降低时延。
-- **模块化**：runtime、工具集、后端模型均可替换。
+- **五层模块化**：agent（模型交互+上下文）→ orchestration（调度）→ tool（共享机器人操作）→ service（环境/感知/动作模型资源）→ backend（仿真器/真机/模型实现），接口显式、可独立替换。
+- **两级并发 + 两段流水**：agent 与工具间后台 job handle 重叠推理与执行；共享独占资源的调用按提交序执行、其余并行；`flush_queue` 可取消未启动调用——为大规模训练交互提速。
+- **无特权输入**：不吃仿真深度、不吃任务 verifier 反馈——只有物理部署可得的信息（结构化相机标定、机器人描述 + 可靠反馈工具）。
+- **六个工程设计**（全文核验补入）：图像+标定+机器人状态绑成不可变快照再定位；请求 ID 去重防通信失败后重复动作；move 同时带夹爪开度；运动监控+停步判据（附录 D 算法）；**结果可诊断**（位姿误差数字+停步原因+结果图）；滑窗批量清旧图保缓存前缀 + codex-CLI 风格压缩。
 
 ## 工具 / 接口
-统一 Robot API；可换工具集与后端；跨本体的接口适配层。
+统一 Robot API（move/match 工具生成中间目标并监控进度）；环境适配器转译原生控制 API；加环境只需写适配器。
 
-## 评测与结果
-- 开箱 Qwen3.8-FlashNext：RoboDojo **31.39**，超过 GPT-6 Astra–RoboProbe 的 28.97 及多个 VLA/WAM 基线。
-- 19 个真机任务表现有竞争力。
+## 评测与结果（全文核验补入）
+- **RoboDojo**：开箱 Qwen3.8-Flash-Next **Score 31.39 > GPT-6 Astra–RoboProbe 28.97**——首个无特权信息、无闭源蒸馏、开放权重超过闭源的系统；胜过多数微调 VLA/WAM。
+- **真机 19 桌面任务**：**49.50** > Dream-1（35.50），持平微调 π₀.₅（47.75）。
+- **能力归因**（跨代际/家族/尺寸对比）：机器人使用能力早于最新模型代际出现；**训练分布比参数量更要紧**；四类失败模式——通用视觉理解、空间接地、几何编码、具身推理，指向未来 RUA 训练应联合发展的能力。
 
 ## 关键结论与局限
-- 论点：harness 标准化后，开放权重模型也能在 RUA 主榜接近/超过闭源前沿方案。
-- 摘要未报告跨本体零样本迁移的系统消融；真机任务规模仍小。
+"结构化信息 + 可靠反馈接口就够用"是对"必须堆特权输入/任务技能"路线的直接反驳；四能力框架是 RUA 训练的目标清单。局限：真机规模 19 任务；跨本体零样本迁移未做系统消融（正文口径）。
 
 ## 与自改进的关系
-**无部署后自改进闭环**：工具/模式固定，经验不跨任务留存 → 对照准则 **L1**；其统一接口是 RUA 工具/技能跨任务演化的基础设施。
+**无部署后自改进闭环**（工具/模式固定、经验不跨任务留存）→ 不进 L1–L4。但它是 RSI 的**被改进方基建**：统一交互记录可直接汇成训练数据，"为 further training 而设计"是全库 B 组里唯一把话说死的；四能力分析即"改什么"的候选答案。
