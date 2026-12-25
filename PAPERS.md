@@ -33,6 +33,9 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 | FIND · [note](notes/rsi/find.md) | 2609.32069 | **L2** | none (residual RL on existing tasks) | before/after-view outcome judging | yes | ✅ verified |
 | Compounding Physical RSI · [note](notes/rsi/compounding-rsi.md) | 2611.06654 | **L2** | none (failure-segment offline RL + interpolation) | offline RL, behavior regularized | yes | ✅ verified |
 | ESI · [note](notes/rsi/esi.md) | 2611.18176 | **L2** (near L3) | none (joint prompt / interface / weight refinement) | — | yes | ✅ full |
+| Grounded RSI · [note](notes/rsi/grounded-rsi.md) | 2611.39595 | **L2** (coord/config; self-graded L3–L4 on its six-level scale) | none (rewrites harness rules + evidence-cited facts; toolset fixed) | static gate + paired validation + held-out families | no | ✅ verified |
+| R²SI · [note](notes/rsi/r2si.md) | 2612.11024 | **L2** (coordination-code) | none (revises shared instructions / Python tools / execution settings) | dev-task paired comparison | no | ✅ verified |
+| NeuRobot · [note](notes/rsi/neurobot.md) | 2612.10197 | **L2** (weight-level) | none (VLM verifier gates self-generated practice data → policy updates) | VLM visual verification | yes | ✅ verified |
 | ASPIRE · [note](notes/rsi/aspire.md) | 2607.00272 | **L3** | yes: new code-as-policy skills (e.g., Multi-Angle Approach) | held-out seeds | no | ✅ full |
 | SHAPER · [note](notes/rsi/shaper.md) | 2608.11350 | **L3** | yes: train-free evolution of new reusable skills | target-env rollout | no | ✅ full |
 | Zetta · [note](notes/rsi/zetta.md) | 2608.16590 | **L3** (with L2) | yes: GraspGen re-grasp / CAP placement / impedance control | **held-out two-stage** | no | ✅ full |
@@ -58,6 +61,8 @@ Per-paper reading notes: RUA notes are in [`notes/`](./notes/README.md); self-im
 | ReSkill · [note](notes/rsi/reskill.md) | 2611.10510 | **L3** | yes: revised stages / handoffs / failing skills in a task graph | full-task paired comparison | no | ✅ full |
 | TinyAstral · [note](notes/rsi/tinyastral.md) | 2610.41216 | **L3** | yes: evolved harness distilled into a 4B student | paired statistical test per edit | no | ✅ full |
 | EmbodiedEvo · [note](notes/rsi/embodiedevo.md) | 2610.18867 | **L3** | yes: reusable code skills + diagnostic lessons | one playground scene per task | no | ✅ full |
+| COHERE · [note](notes/rsi/cohere.md) | 2612.27471 | **L3** | yes: validated skills + composite tools, cross-embodiment reuse (44/51 skills, 29/33 tools) | async Reviewer usefulness + safety gate before merge | no | ✅ verified |
+| WBC-Agent · [note](notes/rsi/wbc-agent.md) | 2612.32725 | **L3** | yes: body-part skill programs + self-generated exploration curriculum | simulation feedback | no (distills into deployable policies) | ✅ verified |
 | ENPIRE · [note](notes/rsi/enpire.md) | 2606.19980 | **L3→L4 nascent** | yes: evolves training infra + algorithm code | physical feedback loop | yes | ✅ full |
 | AgenticRobotics · [note](notes/rsi/agentic-robotics.md) | 2608.07555 | **L3→L4 nascent** | yes: evidence-gated train-eval-improve transactions | evidence-gated promotion | — | ✅ full |
 | RegenHarness · [note](notes/rsi/regenharness.md) | 2609.27612 | **L2** (config-type) | none: revises harness configuration (context rules / task templates / routing / recovery) over a fixed skill set | evidence-gated | no | ✅ full |

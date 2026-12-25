@@ -16,7 +16,7 @@
 
 ---
 
-## A. 自我改进（RSI）笔记 · 56 项入级工作 + 2 篇软件域参照
+## A. 自我改进（RSI）笔记 · 61 项入级工作 + 2 篇软件域参照
 
 ### L1 · 回合内反馈恢复（8 + 1 边界）
 
@@ -47,7 +47,7 @@
 | **SimplEvo** | [2611.11509](https://arxiv.org/abs/2611.11509) | Memory & Knowledge | 自写文本记忆 | 🧪sim | [simplevo.md](./rsi/simplevo.md) |
 | **SERA** | [2610.29560](https://arxiv.org/abs/2610.29560) | Harness & System | 可编辑 harness（规划侧） | 🧪sim | [sera.md](./rsi/sera.md) |
 
-### L2 · 权重型（9，agent 决定改什么、优化器落到权重）
+### L2 · 权重型（10，agent 决定改什么、优化器落到权重）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
@@ -61,16 +61,19 @@
 | **Criticality World Model** | [2607.28251](https://arxiv.org/abs/2607.28251) | Model & Policy | 世界模型 + 专家策略权重 | 🧪+🤖 | [criticality-wm.md](./rsi/criticality-wm.md) |
 | **EmbodiRSI** | [2609.38905](https://arxiv.org/abs/2609.38905) | Model & Policy | 权重（agent 定向数据采集 + 纠正轨迹） | 🧪+🤖 | [embodirsi.md](./rsi/embodirsi.md) |
 | **Skill-Space Shooting** | [2609.38178](https://arxiv.org/abs/2609.38178) | Model & Policy | 权重（DAgger 纠正段；技能库固定） | 🤖real | [skill-space-shooting.md](./rsi/skill-space-shooting.md) |
+| **NeuRobot** | [2612.10197](https://arxiv.org/abs/2612.10197) | Model & Policy | 权重（VLM 出题+验收，验证轨迹驱动策略优化） | 🧪+🤖 | [neurobot.md](./rsi/neurobot.md) |
 
-### L2 · 协调代码 / 配置型（2，改 harness 协调代码或配置，动作集不变）
+### L2 · 协调代码 / 配置型（4，改 harness 协调代码或配置，动作集不变）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
 |---|---|---|---|---|---|
 | **AdaHVLA** | [2609.29204](https://arxiv.org/abs/2609.29204) | Harness & System | 协调代码补丁 + 假设-修订-效果图 | 🤖real | [adahvla.md](./rsi/adahvla.md) |
 | **RegenHarness** | [2609.27612](https://arxiv.org/abs/2609.27612) | Harness & System | harness 配置（模板 / 路由 / 恢复） | 🤖real | [regenharness.md](./rsi/regenharness.md) |
+| **Grounded RSI** | [2611.39595](https://arxiv.org/abs/2611.39595) | Harness & System | harness 规则 + 证据引用事实（纯文本；作者六级量表自评 L3/L4） | 🧪sim | [grounded-rsi.md](./rsi/grounded-rsi.md) |
+| **R²SI** | [2612.11024](https://arxiv.org/abs/2612.11024) | Harness & System | 共享指令 + Python 工具修订 | 🧪sim | [r2si.md](./rsi/r2si.md) |
 
-### L3 · agent 驱动的能力扩张（新可执行单元，20）
+### L3 · agent 驱动的能力扩张（新可执行单元，22）
 
 
 | Work | arXiv | 改进对象 | 改进载体 | 环境 | Note |
@@ -95,6 +98,8 @@
 | **ReSkill** | [2611.10510](https://arxiv.org/abs/2611.10510) | Skills & Behaviors | 任务图节点 + 技能 | 🤖real | [reskill.md](./rsi/reskill.md) |
 | **TinyAstral** | [2610.41216](https://arxiv.org/abs/2610.41216) | Harness & System | harness → 蒸馏进 4B 学生 | 🧪sim | [tinyastral.md](./rsi/tinyastral.md) |
 | **EmbodiedEvo** | [2610.18867](https://arxiv.org/abs/2610.18867) | Skills & Behaviors | 代码技能 + 诊断经验 | 🧪sim | [embodiedevo.md](./rsi/embodiedevo.md) |
+| **COHERE** | [2612.27471](https://arxiv.org/abs/2612.27471) | Skills & Behaviors | 验证后合入的技能 + 复合工具（跨本体共享库） | 🤖real | [cohere.md](./rsi/cohere.md) |
+| **WBC-Agent** | [2612.32725](https://arxiv.org/abs/2612.32725) | Skills & Behaviors | 身体部位技能程序 + 自生成探索课程 | 🧪sim→🤖 | [wbc-agent.md](./rsi/wbc-agent.md) |
 
 ### L3 · 自述"toward RSI"、机制仍是 L3（4）
 
@@ -210,6 +215,8 @@
 ## E. Neighboring routes (not canonical RUA)
 
 这 6 篇是 RUA 最常被混淆的邻近路线，笔记已移到 [`boundary/`](./boundary/)（见本页 §B）：RoboLive · EmboEagle · Cairn · RobotUse · VLA cross-embodiment · Praxis-1。它们的共同特征是按本仓库口径**不进 RUA 主表、也不判 L1–L4**：要么把动作决策下沉到隐空间/学出来的路由门，要么只是几何先验或基座策略。
+
+2026-12 新增两条邻线笔记（根目录）：**Skydive-Robotics 生态记录**（[skydive-robotics.md](./skydive-robotics.md)，GUI-as-Embodiment：电脑操作智能体零样本控机器人，纯 L1 不判级）与 **SuperServo**（[superservo.md](./superservo.md)，System 0 执行层：500Hz 航点跟踪为 Skydive 类 System 2 补精度，执行组件不判级）。
 
 ## Benchmark ecosystem used across RUA notes
 
